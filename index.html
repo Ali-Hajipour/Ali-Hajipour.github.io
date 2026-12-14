@@ -344,7 +344,6 @@
     .dash, .badge-dot { display: none; }
   }
   /* ---------- phone: phases instead of one long scroll ---------- */
-  .phase-bar { display: none; }
   html.phased { scroll-behavior: auto; overflow-x: hidden; overflow-x: clip; overscroll-behavior-y: none; }
   html.phased body { overflow-x: hidden; overflow-x: clip; }
   html.phased [data-phase]:not(.phase-on), html.phased .marquee { display: none !important; }
@@ -413,7 +412,7 @@
   html.phased .profile-wrap { margin-top: 90px; }
   html.phased .intro { margin-top: 90px; }
   html.phased section.block { padding-top: 90px; }
-  html.phased body { padding-bottom: 76px; }
+  html.phased body { padding-bottom: 60px; }
   html.phased footer { padding: 40px 0 0; }
   /* page change: current screen fades out, next one fades in */
   html.phased .wrap { --pd: 1; will-change: opacity, transform;
@@ -422,18 +421,18 @@
   html.phased.pt-out .wrap { opacity: 0; transform: translate3d(0, calc(var(--pd) * -40px), 0) scale(.985);
     transition: opacity .24s ease-in, transform .24s ease-in; }
   html.phased.pt-pre .wrap { opacity: 0; transform: translate3d(0, calc(var(--pd) * 60px), 0) scale(.985); transition: none; }
-  html.phased .phase-bar .pb-next span { transition: opacity .3s ease; }
-  html.phased.pt-out .phase-bar .pb-next span { opacity: 0; }
-  html.phased .phase-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 60;
-    padding: 8px; border-radius: 18px; border: 1px solid var(--line);
-    background: rgba(24,24,24,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  /* first screen only: "Scroll to see more" hint */
+  .scroll-hint { display: none; }
+  html.phased .scroll-hint {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60;
+    background: none; border: 0; padding: 6px 14px; cursor: pointer; font: inherit;
+    color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+    transition: opacity .4s ease, visibility .4s;
   }
-  .phase-bar button { font: inherit; border: 0; cursor: pointer; filter: none; }
-  .pb-prev { width: 44px; height: 44px; padding: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); display: grid; place-items: center; }
-  .pb-prev:disabled { opacity: .3; cursor: default; }
-  .pb-prev svg, .pb-next svg { width: 20px; height: 20px; }
+  html.phased .scroll-hint svg { width: 20px; height: 20px; color: var(--accent); animation: hintBob 1.6s ease-in-out infinite; }
+  @keyframes hintBob { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(6px); opacity: .5; } }
+  html.phased .scroll-hint.hide { opacity: 0; visibility: hidden; }
   /* vertical progress rail on the right edge: shows the page moves down */
   .pb-dots { display: none; }
   html.phased .pb-dots {
@@ -446,8 +445,7 @@
     transition: height .35s cubic-bezier(.22,.61,.36,1), background .35s; }
   .pb-dots button.on { height: 30px; }
   .pb-dots button.on::before { height: 22px; background: var(--accent); }
-  .pb-next { height: 44px; padding: 0 12px 0 16px; border-radius: 12px; background: var(--accent); color: #fff; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
-  @media (prefers-reduced-motion: reduce) { html.phased .wrap, html.phased.pt-out .wrap { transition: opacity .2s linear; transform: none !important; } }
+  @media (prefers-reduced-motion: reduce) { html.phased .scroll-hint svg { animation: none; } html.phased .wrap, html.phased.pt-out .wrap { transition: opacity .2s linear; transform: none !important; } }
   @media (max-height: 740px) {
     html.phased .profile .photo { aspect-ratio: 4 / 3; }
     html.phased .big { font-size: 40px; }
@@ -948,15 +946,17 @@
     let index = Math.max(0, phases.findIndex(p => '#' + p.id === location.hash));
     let dir = 1;
 
-    // Bottom bar: back / dots / next
-    const bar = document.createElement('div');
-    bar.className = 'phase-bar';
-    bar.innerHTML = '<button type="button" class="pb-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>'
-      + '<div class="pb-dots">' + phases.map((p, i) => `<button type="button" aria-label="${p.id}" data-i="${i}"></button>`).join('') + '</div>'
-      + '<button type="button" class="pb-next"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>';
-    document.body.appendChild(bar);
-    const dots = bar.querySelector('.pb-dots');
+    // Progress dots (vertical rail) and the first-screen "scroll to see more" hint
+    const dots = document.createElement('div');
+    dots.className = 'pb-dots';
+    dots.innerHTML = phases.map((p, i) => `<button type="button" data-i="${i}"></button>`).join('');
     document.body.appendChild(dots);
+    const hint = document.createElement('button');
+    hint.type = 'button';
+    hint.className = 'scroll-hint';
+    hint.innerHTML = '<span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    document.body.appendChild(hint);
+    hint.addEventListener('click', () => go(cur() + 1));
     const label = i => phases[i][root.lang === 'de' ? 'de' : 'en'];
 
     const render = (animate) => {
@@ -969,12 +969,8 @@
         b.classList.toggle('on', i === index);
         b.setAttribute('aria-label', label(i));
       });
-      bar.querySelector('.pb-prev').disabled = index === 0;
-      const next = bar.querySelector('.pb-next');
-      const last = index === phases.length - 1;
-      next.querySelector('span').textContent = last ? label(0) : label(index + 1);
-      next.setAttribute('aria-label', next.querySelector('span').textContent);
-      next.classList.toggle('to-start', last);
+      hint.querySelector('span').textContent = root.lang === 'de' ? 'Scrollen für mehr' : 'Scroll to see more';
+      hint.classList.toggle('hide', index !== 0);
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
     };
     // Smooth page change: fade the current screen out, swap, fade the next one in.
@@ -991,6 +987,7 @@
       dir = target > index ? 1 : -1;
       root.classList.toggle('pt-back', dir < 0);
       root.classList.add('pt-out');
+      if (target !== 0) hint.classList.add('hide');
       setTimeout(() => {
         index = target;
         render(false);
@@ -1011,8 +1008,6 @@
       if (!root.classList.contains('phased')) return;
       e.preventDefault(); go(phases.findIndex(p => p.nav === i));
     }));
-    bar.querySelector('.pb-prev').addEventListener('click', () => go(cur() - 1));
-    bar.querySelector('.pb-next').addEventListener('click', () => go(cur() + 1));
     dots.querySelectorAll('button').forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
     document.getElementById('lang-btn').addEventListener('click', () => render(false));
 
@@ -1027,7 +1022,7 @@
     }, { passive: true });
     addEventListener('touchend', e => {
       if (!root.classList.contains('phased')) return;
-      if (e.target.closest('input, textarea, .phase-bar')) return;
+      if (e.target.closest('input, textarea')) return;
       const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
       if (Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.3 || Date.now() - st > 800) return;
       const c = cur();
