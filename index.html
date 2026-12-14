@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Hajipour</title>
+<meta name="description" content="Ali Hajipour — Cybersecurity consultant and M.Sc. Cybersecurity student at Saarland University. Blue team, SOC, network security and digital forensics.">
+<link rel="icon" href="assets/ali.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --surface: #171717;
+    --surface-2: #1f1f1f;
+    --line: #2a2a2a;
+    --text: #f4f4f4;
+    --muted: #9a9a9a;
+    --accent: #ff4a1c;
+    --accent-ink: #ffffff;
+    --card: #ffffff;
+    --card-ink: #111111;
+    --radius: 22px;
+    --display: "Inter Tight", "Inter", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  .wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 50; display: flex; gap: 4px; padding: 6px;
+    background: rgba(28,28,28,.75); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 16px;
+  }
+  .nav a {
+    position: relative; width: 42px; height: 42px; border-radius: 11px;
+    display: grid; place-items: center; color: var(--muted);
+    transition: background .2s, color .2s;
+  }
+  .nav a:hover, .nav a.active { background: var(--surface-2); color: var(--text); }
+  .nav a.active { color: var(--accent); }
+  .nav svg { width: 19px; height: 19px; }
+  .nav a::after {
+    content: attr(data-label); position: absolute; top: calc(100% + 10px);
+    left: 50%; transform: translate(-50%, -4px); white-space: nowrap;
+    background: var(--text); color: var(--bg); font-size: 12px; font-weight: 600;
+    padding: 4px 9px; border-radius: 7px; opacity: 0; pointer-events: none;
+    transition: opacity .15s, transform .15s;
+  }
+  .nav a:hover::after { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- hero ---------- */
+  .hero { padding-top: 120px; display: grid; grid-template-columns: 360px 1fr; gap: 56px; align-items: start; }
+  .profile-wrap { position: sticky; top: 100px; }
+  .profile {
+    position: relative; background: var(--card); color: var(--card-ink);
+    border-radius: var(--radius); padding: 26px 26px 30px; text-align: center;
+  }
+  .profile .photo { border-radius: 16px; overflow: hidden; aspect-ratio: 1 / 1.08; }
+  .profile .photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+  .profile h1 { font-family: var(--display); font-weight: 900; font-size: 34px; letter-spacing: -.02em; margin-top: 22px; line-height: 1.1; }
+  .profile p { color: #555; margin-top: 10px; font-size: 15.5px; }
+  .socials { display: flex; justify-content: center; gap: 14px; margin-top: 22px; }
+  .socials a {
+    width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+    color: var(--accent); border: 1.5px solid #eee; transition: background .2s, color .2s, border-color .2s;
+  }
+  .socials a:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .socials svg { width: 18px; height: 18px; }
+  .dash {
+    position: absolute; pointer-events: none; border: 2px dashed var(--accent);
+    border-radius: 50%; opacity: .9;
+  }
+  .dash.one { width: 150px; height: 150px; top: -70px; left: -60px; clip-path: inset(0 0 50% 0); }
+  .dash.two { width: 120px; height: 120px; bottom: 60px; left: -64px; clip-path: inset(0 50% 0 0); }
+  .badge-dot {
+    position: absolute; left: -17px; bottom: 112px; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent); display: grid; place-items: center; color: #fff;
+    box-shadow: 0 0 0 6px var(--bg);
+  }
+  .badge-dot svg { width: 16px; height: 16px; }
+
+  .status {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500;
+    color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+  }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #2fd36b; box-shadow: 0 0 0 4px rgba(47,211,107,.15); }
+
+  .big {
+    font-family: var(--display); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(56px, 9.5vw, 116px); line-height: .9; letter-spacing: -.035em;
+  }
+  .big .dim { color: #3a3a3a; display: block; }
+  .intro { margin-top: 26px; }
+  .intro p.lead { color: var(--muted); font-size: 18px; max-width: 520px; margin-top: 22px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .stat .num { font-family: var(--display); font-weight: 900; font-size: clamp(40px, 5vw, 60px); line-height: 1; letter-spacing: -.03em; }
+  .stat .lbl { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin-top: 8px; line-height: 1.35; }
+
+  .focus-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 36px; }
+  .focus {
+    border-radius: 18px; padding: 22px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .focus.orange { background: var(--accent); color: var(--accent-ink); }
+  .focus.lime { background: #d4f564; color: #111; }
+  .focus svg { width: 30px; height: 30px; }
+  .focus h3 { font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.2; text-transform: uppercase; letter-spacing: -.01em; }
+
+  /* ---------- sections ---------- */
+  .main { min-width: 0; }
+  section.block { padding-top: 110px; scroll-margin-top: 40px; }
+  .heading { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(44px, 7vw, 80px); line-height: .92; letter-spacing: -.035em; margin-bottom: 36px; }
+  .heading .dim { color: #3a3a3a; display: block; }
+
+  /* projects */
+  .projects { display: grid; gap: 10px; }
+  .project {
+    display: grid; grid-template-columns: 108px 1fr auto; gap: 20px; align-items: center;
+    padding: 12px; border-radius: 18px; transition: background .25s;
+  }
+  .project:hover { background: var(--surface); }
+  .thumb {
+    aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; overflow: hidden;
+    font-family: var(--mono); font-size: 13px; color: rgba(255,255,255,.9); position: relative;
+  }
+  .thumb svg { width: 44px; height: 44px; }
+  .project h3 { font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: -.02em; line-height: 1.15; }
+  .project p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tags span { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+  .arrow { width: 40px; height: 40px; color: var(--accent); transition: transform .25s; }
+  .project:hover .arrow { transform: translate(4px, -4px); }
+
+  /* journey */
+  .journey { display: grid; gap: 10px; }
+  .step { padding: 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+  .step-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+  .step h3 { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+  .step .when { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  .step .role { font-weight: 600; margin-top: 2px; }
+  .step p { color: var(--muted); font-size: 15px; margin-top: 10px; }
+  .step.placeholder { background: transparent; border-style: dashed; color: var(--muted); text-align: center; font-size: 14px; }
+
+  /* tools */
+  .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .tool { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 16px; transition: background .2s; }
+  .tool:hover { background: var(--surface); }
+  .tool .ico {
+    width: 54px; height: 54px; border-radius: 13px; display: grid; place-items: center; flex-shrink: 0;
+    background: var(--surface-2); border: 1px solid var(--line); font-family: var(--mono); font-size: 15px; color: var(--text);
+  }
+  .tool b { display: block; font-weight: 700; font-size: 16.5px; }
+  .tool span { color: var(--muted); font-size: 14px; }
+
+  /* thm */
+  .thm { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .thm div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .thm b { font-family: var(--display); font-weight: 900; font-size: 30px; display: block; line-height: 1.1; }
+  .thm span { color: var(--muted); font-size: 13px; }
+  .thm-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 16px; color: var(--accent); font-weight: 600; }
+  .thm-link:hover { text-decoration: underline; }
+
+  /* languages */
+  .langs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .langs span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  .langs em { font-style: normal; color: var(--muted); margin-left: 6px; }
+
+  /* contact */
+  form { display: grid; gap: 14px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+  input, select, textarea {
+    width: 100%; font: inherit; color: var(--text); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none;
+    transition: border-color .2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 140px; resize: vertical; }
+  button {
+    font: inherit; font-weight: 700; border: 0; cursor: pointer; border-radius: 12px; padding: 14px;
+    background: var(--accent); color: var(--accent-ink); transition: filter .2s;
+  }
+  button:hover { filter: brightness(1.08); }
+
+  footer { padding: 90px 0 40px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* marquee */
+  .marquee { overflow: hidden; border-block: 1px solid var(--line); margin-top: 110px; padding: 18px 0; }
+  .marquee-track { display: flex; gap: 40px; width: max-content; animation: scroll 30s linear infinite; }
+  .marquee span { font-family: var(--display); font-weight: 900; font-size: 26px; text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; }
+  .marquee span.o { color: var(--accent); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee-track { animation: none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 96px; }
+    .profile-wrap { position: relative; top: 0; max-width: 380px; margin-inline: auto; width: 100%; }
+    .dash.one { left: -30px; }
+    .dash.two { left: -36px; }
+  }
+  @media (max-width: 600px) {
+    .stats { gap: 12px; }
+    .stat .lbl { font-size: 11px; }
+    .focus-cards { grid-template-columns: 1fr; }
+    .project { grid-template-columns: 72px 1fr; gap: 14px; align-items: start; }
+    .project .arrow { display: none; }
+    .project h3 { font-size: 20px; }
+    .thumb svg { width: 32px; height: 32px; }
+    .tools { grid-template-columns: 1fr; }
+    .thm { grid-template-columns: 1fr 1fr; }
+    .row { grid-template-columns: 1fr; }
+    section.block { padding-top: 80px; }
+    .nav a { width: 38px; height: 38px; }
+    .dash, .badge-dot { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#home" data-label="Home" class="active" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></a>
+  <a href="#projects" data-label="Projects" aria-label="Projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>
+  <a href="#journey" data-label="Journey" aria-label="Journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></a>
+  <a href="#tools" data-label="Tools" aria-label="Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 6.3-6.3"/><path d="M14.7 6.3 13 4.6a4 4 0 0 0-5.6 5.6l1.7 1.7"/><path d="m3 21 6-6"/></svg></a>
+  <a href="#labs" data-label="Labs" aria-label="Labs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></a>
+  <a href="#contact" data-label="Contact" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+</nav>
+
+<div class="wrap">
+  <div class="hero" id="home">
+
+    <!-- Profile card -->
+    <aside class="profile-wrap">
+      <div class="profile reveal">
+        <span class="dash one"></span>
+        <span class="dash two"></span>
+        <span class="badge-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5z"/></svg></span>
+        <div class="photo"><img src="assets/ali.webp" alt="Portrait of Ali Hajipour"></div>
+        <h1>Ali Hajipour</h1>
+        <p>Cybersecurity consultant and M.Sc. student, focused on blue team work and writing code that is secure, not just functional.</p>
+        <div class="socials">
+          <a href="https://github.com/Ali-Hajipour" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+          <a href="https://linkedin.com/in/ali-hajipour" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+          <a href="https://tryhackme.com/p/alivahshatnaak" target="_blank" rel="noopener" aria-label="TryHackMe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 6-3 12"/></svg></a>
+          <a href="mailto:alihajipour.it@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Intro -->
+      <div class="intro reveal">
+        <span class="status"><i></i>Open to SOC internships &amp; security roles</span>
+        <h2 class="big" style="margin-top:22px">Cyber&shy;security <span class="dim">Consultant</span></h2>
+        <p class="lead">I study Cybersecurity at Saarland University and spend my free time in hands-on labs. I like taking systems apart to understand them, then building tools that make them easier to defend.</p>
+        <div class="langs">
+          <span>Persian<em>native</em></span>
+          <span>English<em>IELTS 7</em></span>
+          <span>German<em>B2</em></span>
+        </div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><div class="num" data-count="3" data-prefix="Top " data-suffix="%">Top 3%</div><div class="lbl">TryHackMe<br>ranking</div></div>
+        <div class="stat"><div class="num" data-count="373">373</div><div class="lbl">Lab questions<br>answered</div></div>
+        <div class="stat"><div class="num" data-count="5" data-prefix="+">+5</div><div class="lbl">Open-source<br>security tools</div></div>
+      </div>
+
+      <div class="focus-cards reveal">
+        <div class="focus orange">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>
+          <h3>SOC · Blue Team · Detection</h3>
+        </div>
+        <div class="focus lime">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <h3>Network Security · Forensics · Windows &amp; AD</h3>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <section class="block" id="projects">
+        <h2 class="heading reveal">Recent <span class="dim">Projects</span></h2>
+        <div class="projects">
+
+          <a class="project reveal" href="https://github.com/Ali-Hajipour/azure-sec-path" target="_blank" rel="noopener">
+            <div class="thumb" style="background:linear-gradient(135deg,#1e5eff,#0b2a7a)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="m10 13 1.5 1.5L14.5 11"/></svg></div>
+            <div>
+              <h3>Azure Sec Path</h3>
+              <p>A gamified learning path from Azure fundamentals to the SC-500 labs: 118 lab rooms, checkpoint exams, an exam simulator and an AI tutor, all in one page.</p>
+              <div class="tags"><span>HTML / JS</span><span>Azure</span><span>Security training</span></div>
+            </div>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+
+          <a class="project reveal" href="https://github.com/Ali-Hajipour/Network_Scanner" target="_blank" rel="noopener">
+            <div class="thumb" style="background:linear-gradient(135deg,#ff4a1c,#9a1d00)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></svg></div>
+            <div>
+              <h3>Network Scanner</h3>
+              <p>A multi-threaded TCP scanner built from scratch, with a CLI and a real-time FastAPI dashboard for host discovery, banner grabbing and service detection.</p>
+              <div class="tags"><span>Python</span><span>FastAPI</span><span>TCP / Nmap-style</span></div>
+            </div>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+
+          <a class="project reveal" href="https://github.com/Ali-Hajipour/Log_Analyser" target="_blank" rel="noopener">
+            <div class="thumb" style="background:linear-gradient(135deg,#2a2a2a,#0d0d0d);border:1px solid #333"><svg viewBox="0 0 24 24" fill="none" stroke="#d4f564" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h7"/></svg></div>
+            <div>
+              <h3>Log Analyser</h3>
+              <p>A multi-format log analyser for JSON, Apache and Syslog, with a memory-efficient streaming parser and more than 80 pytest tests.</p>
+              <div class="tags"><span>Python</span><span>Regex</span><span>pytest</span></div>
+            </div>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+
+          <a class="project reveal" href="https://github.com/Ali-Hajipour/ThreatWatch" target="_blank" rel="noopener">
+            <div class="thumb" style="background:linear-gradient(135deg,#d4f564,#7ea312)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div>
+              <h3>ThreatWatch</h3>
+              <p>A detection pipeline that ingests logs, parses them and runs them against rules to raise alerts.</p>
+              <div class="tags"><span>Python</span><span>Detection rules</span><span>Alerting</span></div>
+            </div>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+
+          <a class="project reveal" href="https://github.com/Ali-Hajipour/HashFunctionSecurityVisualizer" target="_blank" rel="noopener">
+            <div class="thumb" style="background:linear-gradient(135deg,#8b5cf6,#3b1a8a)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 7 21M17 3l-2 18M4 8h17M3 16h17"/></svg></div>
+            <div>
+              <h3>Hash Function Security Visualizer</h3>
+              <p>An interactive tool that makes the avalanche effect visible and measurable in SHA-1, SHA-256, SHA-512 and SHA-3.</p>
+              <div class="tags"><span>Python</span><span>Streamlit</span><span>Cryptography</span></div>
+            </div>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Journey -->
+      <section class="block" id="journey">
+        <h2 class="heading reveal">My <span class="dim">Journey</span></h2>
+        <div class="journey">
+          <div class="step reveal">
+            <div class="step-top"><h3>Saarland University</h3><span class="when">2025 — Present</span></div>
+            <div class="role">M.Sc. Cybersecurity</div>
+            <p>Graduate studies in cybersecurity in Saarbrücken, Germany, with a focus on defensive security, networks and forensics.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-top"><h3>Cybersecurity Consultant</h3><span class="when">Present</span></div>
+            <p>Helping teams find and fix security weaknesses, and building tooling for detection, log analysis and network visibility.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-top"><h3>TryHackMe</h3><span class="when">Dec 2025 — Present</span></div>
+            <div class="role">Hands-on labs · Gold league · Top 3%</div>
+            <p>Completed the Pre Security path. Daily practice in network analysis, recon and scanning, Windows and Active Directory, Linux, cryptography and SIEM work in Splunk.</p>
+          </div>
+          <div class="step placeholder reveal">More experience coming soon.</div>
+        </div>
+      </section>
+
+      <!-- Tools -->
+      <section class="block" id="tools">
+        <h2 class="heading reveal">My <span class="dim">Toolkit</span></h2>
+        <div class="tools">
+          <div class="tool reveal"><div class="ico">Ws</div><div><b>Wireshark</b><span>Packet analysis</span></div></div>
+          <div class="tool reveal"><div class="ico">Sp</div><div><b>Splunk</b><span>SIEM &amp; log search</span></div></div>
+          <div class="tool reveal"><div class="ico">Nm</div><div><b>Nmap</b><span>Recon &amp; scanning</span></div></div>
+          <div class="tool reveal"><div class="ico">Ms</div><div><b>Metasploit</b><span>Exploitation framework</span></div></div>
+          <div class="tool reveal"><div class="ico">Au</div><div><b>Autopsy</b><span>Digital forensics</span></div></div>
+          <div class="tool reveal"><div class="ico">Ph</div><div><b>PhishTool</b><span>Phishing analysis</span></div></div>
+          <div class="tool reveal"><div class="ico">Ad</div><div><b>Active Directory</b><span>Windows identity</span></div></div>
+          <div class="tool reveal"><div class="ico">Py</div><div><b>Python</b><span>Security tooling</span></div></div>
+          <div class="tool reveal"><div class="ico">&gt;_</div><div><b>Linux · Bash · PowerShell</b><span>Scripting &amp; ops</span></div></div>
+          <div class="tool reveal"><div class="ico">Fa</div><div><b>FastAPI · React</b><span>Web dashboards</span></div></div>
+        </div>
+      </section>
+
+      <!-- Labs -->
+      <section class="block" id="labs">
+        <h2 class="heading reveal">Hands-on <span class="dim">Labs</span></h2>
+        <div class="thm reveal">
+          <div><b>Top 3%</b><span>Global ranking</span></div>
+          <div><b>Gold</b><span>Highest league</span></div>
+          <div><b>1,751</b><span>Lab events this year</span></div>
+          <div><b>26</b><span>Day streak record</span></div>
+        </div>
+        <a class="thm-link reveal" href="https://tryhackme.com/p/alivahshatnaak" target="_blank" rel="noopener">View my TryHackMe profile
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </section>
+
+      <!-- Contact -->
+      <section class="block" id="contact">
+        <h2 class="heading reveal">Let's work <span class="dim">Together</span></h2>
+        <form class="reveal" id="contact-form">
+          <div class="row">
+            <label>Name<input name="name" required autocomplete="name"></label>
+            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <label>Topic
+            <select name="topic">
+              <option>Internship / job opportunity</option>
+              <option>Security consulting</option>
+              <option>Research collaboration</option>
+              <option>Just saying hi</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" required></textarea></label>
+          <button type="submit">Send message</button>
+        </form>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Blue Team</span><span class="o">✦</span><span>SOC</span><span class="o">✦</span><span>Network Security</span><span class="o">✦</span><span>Digital Forensics</span><span class="o">✦</span><span>Threat Detection</span><span class="o">✦</span><span>Windows &amp; AD</span><span class="o">✦</span>
+    <span>Blue Team</span><span class="o">✦</span><span>SOC</span><span class="o">✦</span><span>Network Security</span><span class="o">✦</span><span>Digital Forensics</span><span class="o">✦</span><span>Threat Detection</span><span class="o">✦</span><span>Windows &amp; AD</span><span class="o">✦</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <footer>
+    <span>© <span id="year">2026</span> Ali Hajipour · Saarbrücken, Germany</span>
+    <span>"The quieter you become, the more you are able to hear."</span>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Count-up stats
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counters = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+      counters.unobserve(el);
+      if (reduce) return;
+      const t0 = performance.now(), dur = 1200;
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        el.textContent = pre + v.toLocaleString() + suf;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach(el => counters.observe(el));
+
+  // Active nav link
+  const links = [...document.querySelectorAll('.nav a')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll', () => {
+    let current = 0;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < innerHeight * 0.4) current = i; });
+    links.forEach((a, i) => a.classList.toggle('active', i === current));
+  }, { passive: true });
+
+  // Contact form → opens the visitor's email app
+  document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const subject = `${f.get('topic')} — from ${f.get('name')}`;
+    const body = `${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
+    location.href = `mailto:alihajipour.it@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+</body>
+</html>
