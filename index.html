@@ -292,7 +292,7 @@
   }
   button:hover { filter: brightness(1.08); }
 
-  .contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+  .contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
   .contact-links a { display: grid; grid-template-columns: 22px 1fr; column-gap: 12px; align-items: center;
     padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text);
     text-decoration: none; transition: border-color .2s, background .2s, transform .2s; }
@@ -414,7 +414,7 @@
   html.phased form { gap: 10px; }
   html.phased textarea { min-height: 96px; }
   html.phased footer > span:last-child { display: none; }
-  html.phased .contact-links { gap: 6px; margin-bottom: 14px; }
+  html.phased .contact-links { gap: 6px; margin-top: 12px; }
   html.phased .contact-links a { grid-template-columns: 1fr; justify-items: center; row-gap: 4px; padding: 10px 4px; }
   html.phased .contact-links svg { grid-row: auto; width: 20px; height: 20px; }
   html.phased .contact-links span { font-size: 13px; }
@@ -791,11 +791,6 @@
       <!-- Contact -->
       <section class="block" id="contact">
         <h2 class="heading reveal" data-de="Kontakt &lt;span class=&quot;dim&quot;&gt;aufnehmen&lt;/span&gt;">Get in <span class="dim">Touch</span></h2>
-        <div class="contact-links reveal">
-          <a class="cl-linkedin" href="https://www.linkedin.com/in/alihajipour-it/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg><span>LinkedIn</span><em>alihajipour-it</em></a>
-          <a href="https://github.com/Ali-Hajipour" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span><em>Ali-Hajipour</em></a>
-          <a href="https://tryhackme.com/p/alivahshatnaak" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 6-3 12"/></svg><span>TryHackMe</span><em>alivahshatnaak</em></a>
-        </div>
         <form class="reveal" id="contact-form">
           <div class="row">
             <label><span data-de="Name">Name</span><input name="name" required autocomplete="name"></label>
@@ -805,6 +800,11 @@
           <label><span data-de="Nachricht">Message</span><textarea name="message" required></textarea></label>
           <button type="submit" data-de="Nachricht senden">Send message</button>
         </form>
+        <div class="contact-links reveal">
+          <a class="cl-linkedin" href="https://www.linkedin.com/in/alihajipour-it/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg><span>LinkedIn</span><em>alihajipour-it</em></a>
+          <a href="https://github.com/Ali-Hajipour" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span><em>Ali-Hajipour</em></a>
+          <a href="https://tryhackme.com/p/alivahshatnaak" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 6-3 12"/></svg><span>TryHackMe</span><em>alivahshatnaak</em></a>
+        </div>
       </section>
     </main>
   </div>
