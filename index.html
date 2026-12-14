@@ -502,9 +502,10 @@
   html.ph-d, html.ph-d body { height: 100%; overflow: hidden; }
   html.ph-d .hero { padding-top: 0; height: 100vh; align-items: center; }
   html.ph-d .profile-wrap { position: relative; top: 0; }
-  html.ph-d .main { height: 100vh; box-sizing: border-box; padding: 96px 0 52px; overflow-y: auto; overscroll-behavior: contain;
+  html.ph-d .main { height: 100vh; box-sizing: border-box; padding: 96px 0 52px; overflow-y: hidden; overscroll-behavior: contain;
     scrollbar-width: none; transform-origin: 50% 0; }
   html.ph-d .main::-webkit-scrollbar { display: none; }
+  html.ph-d .main.can-scroll { overflow-y: auto; }
   html.ph-d .main > * { zoom: var(--fit, 1); }
   html.ph-d section.block { padding-top: 0; }
   html.ph-d .intro { margin-top: 0; }
@@ -1057,21 +1058,31 @@
     const scroller = () => (mode === 'd' ? main : document.scrollingElement);
     const atEdge = dirn => {
       const sc = scroller();
+      if (sc === main && !main.classList.contains('can-scroll')) return true;
       return dirn > 0 ? sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 : sc.scrollTop <= 2;
     };
-    const fit = () => {
-      main.style.removeProperty('--fit');
-      if (mode !== 'd') return;
-      let z = 1;
-      for (let k = 0; k < 4; k++) {
+    // shrink (never grow) until the screen fits; reset=true starts again from 100%
+    const fit = (reset = true) => {
+      if (reset) main.style.removeProperty('--fit');
+      if (mode !== 'd') { main.classList.remove('can-scroll'); return; }
+      main.classList.remove('can-scroll');
+      let z = +main.style.getPropertyValue('--fit') || 1;
+      for (let k = 0; k < 5; k++) {
         const over = main.scrollHeight - main.clientHeight;
-        if (over <= 0) break;
+        if (over <= 0 || z <= 0.8) break;
         const h = main.scrollHeight - 148;          // content height without the column's padding
         z = Math.max(0.8, z * (h - over - 2) / h);
         main.style.setProperty('--fit', z);
-        if (z === 0.8) break;
       }
+      // only a screen that is still clearly too tall (e.g. an open dropdown) gets its own scrolling
+      main.classList.toggle('can-scroll', main.scrollHeight - main.clientHeight > 4);
     };
+    let fitQueued = false;
+    const refit = () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fit(false); }); };
+    if (window.ResizeObserver) { const ro = new ResizeObserver(refit); [...main.children].forEach(c => ro.observe(c)); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fit());
+    addEventListener('load', () => fit());
+    document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => fit()));
     let fitTimer;
     addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fit, 150); });
 
@@ -1147,18 +1158,32 @@
     }, { passive: true });
     // Mouse wheel / trackpad: one screen per scroll gesture. Trackpads keep firing
     // wheel events after the fingers lift, so a new gesture only starts after a short pause.
-    let lastWheel = 0, used = false, acc = 0, wheelLock = 0;
+    // A new gesture = a pause, a change of direction, or a clear speed-up (a fresh swipe
+    // during the old swipe's fading momentum). Momentum alone never moves another screen.
+    let lastWheel = 0, used = false, acc = 0, wheelLock = 0, lastDir = 0;
+    let peak = 0, trough = Infinity, declined = false;
     addEventListener('wheel', e => {
       if (!root.classList.contains('phased') || e.ctrlKey || !e.deltaY) return;
       const now = Date.now();
-      if (now - lastWheel > 200) { used = false; acc = 0; }
-      lastWheel = now;
-      const dirn = e.deltaY > 0 ? 1 : -1;
+      const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1);
+      const a = Math.abs(dy), dirn = dy > 0 ? 1 : -1;
+      let fresh = now - lastWheel > 180 || dirn !== lastDir;
+      if (!fresh) {
+        // follow the swipe: it speeds up to a peak, then its momentum fades away
+        if (!declined && a > peak) peak = a;
+        if (a < peak * 0.8) declined = true;
+        if (declined) {
+          trough = Math.min(trough, a);
+          if (a > 8 && a > trough * 1.6 + 4) fresh = true;   // sped up again = a new swipe
+        }
+      }
+      if (fresh) { used = false; acc = 0; peak = a; trough = Infinity; declined = false; }
+      lastWheel = now; lastDir = dirn;
       const canScroll = !busy && !used && !atEdge(dirn);
       if (canScroll) { acc = 0; return; }                    // a tall screen scrolls normally first
       if (mode === 'd') e.preventDefault();                   // no native nudge or bounce on desktop
       if (used || busy || now < wheelLock) return;
-      acc += e.deltaY;
+      acc += dy;
       if (Math.abs(acc) < 30) return;
       const c = cur(), n = c + (acc > 0 ? 1 : -1);
       used = true; acc = 0; wheelLock = now + 650;
