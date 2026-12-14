@@ -898,16 +898,14 @@
       btn.title = de ? 'English' : 'Deutsch';
       btn.setAttribute('aria-label', de ? 'Show in English' : 'Auf Deutsch anzeigen');
     };
-    let lang = new URLSearchParams(location.search).get('lang');
-    if (lang !== 'de' && lang !== 'en') {
-      try { lang = localStorage.getItem('lang'); } catch (e) { lang = null; }
-    }
-    if (lang !== 'de' && lang !== 'en') lang = (navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en';
+    // English is the main language: every visit opens in English.
+    // German only via the flag button, or a direct link with ?lang=de.
+    let lang = new URLSearchParams(location.search).get('lang') === 'de' ? 'de' : 'en';
+    try { localStorage.removeItem('lang'); } catch (e) {}   // forget choices saved by the old version
     apply(lang);
     btn.addEventListener('click', () => {
       lang = document.documentElement.lang === 'de' ? 'en' : 'de';
       apply(lang);
-      try { localStorage.setItem('lang', lang); } catch (e) {}
     });
   })();
 
