@@ -66,6 +66,15 @@
   }
   .nav a:hover::after { opacity: 1; transform: translate(-50%, 0); }
 
+  .nav-sep { width: 1px; margin: 8px 2px; background: var(--line); }
+  .lang-btn {
+    height: 42px; min-width: 42px; padding: 0 10px; border: 0; border-radius: 11px; cursor: pointer;
+    background: transparent; color: var(--text); font: 600 13px/1 var(--mono); letter-spacing: .06em;
+    transition: background .2s, color .2s;
+  }
+  .lang-btn:hover { background: var(--surface-2); color: var(--accent); filter: none; }
+  html[lang="de"] .step.current h3::after { content: "Aktuell"; }
+
   /* ---------- hero ---------- */
   .hero { padding-top: 120px; display: grid; grid-template-columns: 360px 1fr; gap: 56px; align-items: start; }
   .profile-wrap { position: sticky; top: 100px; }
@@ -329,6 +338,8 @@
     .row { grid-template-columns: 1fr; }
     section.block { padding-top: 80px; }
     .nav a { width: 38px; height: 38px; }
+    .lang-btn { height: 38px; min-width: 38px; padding: 0 8px; }
+    .nav { gap: 2px; }
     .dash, .badge-dot { display: none; }
   }
 </style>
@@ -336,12 +347,14 @@
 <body>
 
 <nav class="nav" aria-label="Sections">
-  <a href="#home" data-label="Home" class="active" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></a>
-  <a href="#projects" data-label="Projects" aria-label="Projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>
-  <a href="#journey" data-label="Journey" aria-label="Journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></a>
-  <a href="#tools" data-label="Tools" aria-label="Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 6.3-6.3"/><path d="M14.7 6.3 13 4.6a4 4 0 0 0-5.6 5.6l1.7 1.7"/><path d="m3 21 6-6"/></svg></a>
-  <a href="#labs" data-label="Labs" aria-label="Labs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></a>
-  <a href="#contact" data-label="Contact" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+  <a href="#home" data-label="Home" data-de-label="Start" class="active" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></a>
+  <a href="#projects" data-label="Projects" data-de-label="Projekte" aria-label="Projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>
+  <a href="#journey" data-label="Journey" data-de-label="Werdegang" aria-label="Journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></a>
+  <a href="#tools" data-label="Tools" data-de-label="Tools" aria-label="Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 6.3-6.3"/><path d="M14.7 6.3 13 4.6a4 4 0 0 0-5.6 5.6l1.7 1.7"/><path d="m3 21 6-6"/></svg></a>
+  <a href="#labs" data-label="Labs" data-de-label="Labs" aria-label="Labs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></a>
+  <a href="#contact" data-label="Contact" data-de-label="Kontakt" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+  <span class="nav-sep" aria-hidden="true"></span>
+  <button type="button" class="lang-btn" id="lang-btn" aria-label="Auf Deutsch anzeigen">DE</button>
 </nav>
 
 <div class="wrap">
@@ -355,7 +368,7 @@
         <span class="badge-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5z"/></svg></span>
         <div class="photo"><img src="assets/ali.webp" alt="Portrait of Ali Hajipour"></div>
         <h1>Ali Hajipour</h1>
-        <p>Cybersecurity consultant and M.Sc. student, focused on blue team work and writing code that is secure, not just functional.</p>
+        <p data-de="Cybersecurity Consultant und M.Sc.-Student mit Fokus auf Blue-Team-Arbeit und Code, der nicht nur funktioniert, sondern sicher ist.">Cybersecurity consultant and M.Sc. student, focused on blue team work and writing code that is secure, not just functional.</p>
         <div class="socials">
           <a href="https://github.com/Ali-Hajipour" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
           <a href="https://linkedin.com/in/alihajipour-it" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
@@ -370,42 +383,42 @@
       <div class="intro reveal">
         <span class="status"><i></i>Consultant @ metafinanz</span>
         <h2 class="big" style="margin-top:22px">Cyber&shy;security <span class="dim">Consultant</span></h2>
-        <p class="lead">I study Cybersecurity at Saarland University and spend my free time in hands-on labs. I like taking systems apart to understand them, then building tools that make them easier to defend.</p>
+        <p class="lead" data-de="Ich studiere Cybersecurity an der Universität des Saarlandes und verbringe meine Freizeit in praktischen Labs. Ich nehme Systeme gern auseinander, um sie zu verstehen, und baue dann Tools, mit denen sie sich leichter verteidigen lassen.">I study Cybersecurity at Saarland University and spend my free time in hands-on labs. I like taking systems apart to understand them, then building tools that make them easier to defend.</p>
         <div class="langs">
-          <span>Persian<em>native</em></span>
-          <span>English<em>C1 · IELTS 7</em></span>
-          <span>German<em>B2</em></span>
+          <span data-de="Persisch&lt;em&gt;Muttersprache&lt;/em&gt;">Persian<em>native</em></span>
+          <span data-de="Englisch&lt;em&gt;C1 · IELTS 7&lt;/em&gt;">English<em>C1 · IELTS 7</em></span>
+          <span data-de="Deutsch&lt;em&gt;B2&lt;/em&gt;">German<em>B2</em></span>
         </div>
       </div>
 
       <div class="stats reveal">
-        <div class="stat"><div class="num" data-count="3" data-prefix="Top " data-suffix="%">Top 3%</div><div class="lbl">TryHackMe<br>ranking</div></div>
-        <div class="stat"><div class="num" data-count="373">373</div><div class="lbl">Lab questions<br>answered</div></div>
-        <div class="stat"><div class="num" data-count="5" data-prefix="+">+5</div><div class="lbl">Open-source<br>security tools</div></div>
+        <div class="stat"><div class="num" data-count="3" data-prefix="Top " data-suffix="%">Top 3%</div><div class="lbl" data-de="TryHackMe-&lt;br&gt;Ranking">TryHackMe<br>ranking</div></div>
+        <div class="stat"><div class="num" data-count="373">373</div><div class="lbl" data-de="Beantwortete&lt;br&gt;Lab-Fragen">Lab questions<br>answered</div></div>
+        <div class="stat"><div class="num" data-count="5" data-prefix="+">+5</div><div class="lbl" data-de="Open-Source-&lt;br&gt;Security-Tools">Open-source<br>security tools</div></div>
       </div>
 
       <div class="focus-cards reveal">
         <div class="focus orange">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>
-          <h3>SOC · Blue Team · Detection</h3>
+          <h3 data-de="SOC · Blue Team · Erkennung">SOC · Blue Team · Detection</h3>
         </div>
         <div class="focus lime">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
-          <h3>Network Security · Forensics · Windows &amp; AD</h3>
+          <h3 data-de="Netzwerksicherheit · Forensik · Windows &amp;amp; AD">Network Security · Forensics · Windows &amp; AD</h3>
         </div>
       </div>
 
       <!-- Projects -->
       <section class="block" id="projects">
-        <h2 class="heading reveal">Recent <span class="dim">Projects</span></h2>
+        <h2 class="heading reveal" data-de="Aktuelle &lt;span class=&quot;dim&quot;&gt;Projekte&lt;/span&gt;">Recent <span class="dim">Projects</span></h2>
         <div class="projects">
 
           <a class="project reveal" href="https://github.com/Ali-Hajipour/azure-sec-path" target="_blank" rel="noopener">
             <div class="thumb" style="background:linear-gradient(135deg,#1e5eff,#0b2a7a)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="m10 13 1.5 1.5L14.5 11"/></svg></div>
             <div>
               <h3>Azure Sec Path</h3>
-              <p>A gamified learning path from Azure fundamentals to the SC-500 labs: 118 lab rooms, checkpoint exams, an exam simulator and an AI tutor, all in one page.</p>
-              <div class="tags"><span>HTML / JS</span><span>Azure</span><span>Security training</span></div>
+              <p data-de="Ein spielerischer Lernpfad von den Azure-Grundlagen bis zu den SC-500-Labs: 118 Lab-Räume, Checkpoint-Prüfungen, ein Prüfungssimulator und ein KI-Tutor – alles auf einer Seite.">A gamified learning path from Azure fundamentals to the SC-500 labs: 118 lab rooms, checkpoint exams, an exam simulator and an AI tutor, all in one page.</p>
+              <div class="tags"><span>HTML / JS</span><span>Azure</span><span data-de="Security-Training">Security training</span></div>
             </div>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
@@ -414,8 +427,8 @@
             <div class="thumb" style="background:linear-gradient(135deg,#ff4a1c,#9a1d00)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></svg></div>
             <div>
               <h3>Network Scanner</h3>
-              <p>A multi-threaded TCP scanner built on raw sockets with no external libraries. It does ICMP host discovery, TCP connect scans and banner grabbing on 100+ ports at once, with a FastAPI REST API and a real-time web dashboard.</p>
-              <div class="tags"><span>Python</span><span>FastAPI</span><span>TCP / Nmap-style</span></div>
+              <p data-de="Ein Multithreading-TCP-Scanner auf Basis von Raw Sockets, ganz ohne externe Bibliotheken. ICMP-Host-Discovery, TCP-Connect-Scans und Banner Grabbing auf über 100 Ports gleichzeitig, mit FastAPI-REST-API und Echtzeit-Web-Dashboard.">A multi-threaded TCP scanner built on raw sockets with no external libraries. It does ICMP host discovery, TCP connect scans and banner grabbing on 100+ ports at once, with a FastAPI REST API and a real-time web dashboard.</p>
+              <div class="tags"><span>Python</span><span>FastAPI</span><span data-de="TCP / Nmap-ähnlich">TCP / Nmap-style</span></div>
             </div>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
@@ -424,7 +437,7 @@
             <div class="thumb" style="background:linear-gradient(135deg,#2a2a2a,#0d0d0d);border:1px solid #333"><svg viewBox="0 0 24 24" fill="none" stroke="#d4f564" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h7"/></svg></div>
             <div>
               <h3>Log Analyser</h3>
-              <p>A multi-format log analyser for JSON, Apache and Syslog. Its streaming parser handles files with 10M+ lines, and it maps log levels from every format to one scale. It has an extensible parser design and more than 80 pytest tests.</p>
+              <p data-de="Ein Log-Analyser für JSON, Apache und Syslog. Der Streaming-Parser verarbeitet Dateien mit über 10 Mio. Zeilen und bildet die Log-Level aller Formate auf eine einheitliche Skala ab. Erweiterbare Parser-Architektur und über 80 pytest-Tests.">A multi-format log analyser for JSON, Apache and Syslog. Its streaming parser handles files with 10M+ lines, and it maps log levels from every format to one scale. It has an extensible parser design and more than 80 pytest tests.</p>
               <div class="tags"><span>Python</span><span>Regex</span><span>pytest</span></div>
             </div>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -434,8 +447,8 @@
             <div class="thumb" style="background:linear-gradient(135deg,#d4f564,#7ea312)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
             <div>
               <h3>ThreatWatch</h3>
-              <p>A detection pipeline that ingests logs, parses them and runs them against rules to raise alerts.</p>
-              <div class="tags"><span>Python</span><span>Detection rules</span><span>Alerting</span></div>
+              <p data-de="Eine Detection-Pipeline, die Logs einliest, parst und gegen Regeln prüft, um Alarme auszulösen.">A detection pipeline that ingests logs, parses them and runs them against rules to raise alerts.</p>
+              <div class="tags"><span>Python</span><span data-de="Detection-Regeln">Detection rules</span><span>Alerting</span></div>
             </div>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
@@ -444,8 +457,8 @@
             <div class="thumb" style="background:linear-gradient(135deg,#8b5cf6,#3b1a8a)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 7 21M17 3l-2 18M4 8h17M3 16h17"/></svg></div>
             <div>
               <h3>Hash Function Security Visualizer</h3>
-              <p>An interactive tool that makes the avalanche effect visible and measurable in SHA-1, SHA-256, SHA-512 and SHA-3.</p>
-              <div class="tags"><span>Python</span><span>Streamlit</span><span>Cryptography</span></div>
+              <p data-de="Ein interaktives Tool, das den Lawineneffekt bei SHA-1, SHA-256, SHA-512 und SHA-3 sichtbar und messbar macht.">An interactive tool that makes the avalanche effect visible and measurable in SHA-1, SHA-256, SHA-512 and SHA-3.</p>
+              <div class="tags"><span>Python</span><span>Streamlit</span><span data-de="Kryptografie">Cryptography</span></div>
             </div>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
@@ -455,48 +468,48 @@
 
       <!-- Journey -->
       <section class="block" id="journey">
-        <h2 class="heading reveal">My <span class="dim">Journey</span></h2>
+        <h2 class="heading reveal" data-de="Mein &lt;span class=&quot;dim&quot;&gt;Werdegang&lt;/span&gt;">My <span class="dim">Journey</span></h2>
         <div class="journey">
           <div class="step current has-logo reveal">
             <i class="org-logo" aria-label="metafinanz logo"><svg viewBox="0 0 40 40"><defs><linearGradient id="mf-ring" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fc241"/><stop offset=".55" stop-color="#e9e04a"/><stop offset="1" stop-color="#f3a46b"/></linearGradient></defs><circle cx="20" cy="20" r="16.5" fill="#fff" stroke="url(#mf-ring)" stroke-width="3.2"/><text x="20" y="26" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-style="normal" font-weight="800" font-size="20" fill="#1d4b45">m</text></svg></i>
             <div>
-            <div class="step-top"><h3>metafinanz</h3><span class="when">Jun 2026 — Present</span></div>
-            <div class="role">Cyber Security Consultant · Work Study · Munich</div>
+            <div class="step-top"><h3>metafinanz</h3><span class="when" data-de="Jun 2026 — heute">Jun 2026 — Present</span></div>
+            <div class="role" data-de="Cyber Security Consultant · Werkstudent · München">Cyber Security Consultant · Work Study · Munich</div>
             </div>
           </div>
           <div class="step has-logo reveal">
             <i class="org-logo" aria-label="Saarland University logo"><img src="assets/saarland-owl.png" alt="" width="34" height="38"></i>
             <div>
-            <div class="step-top"><h3>Saarland University</h3><span class="when">Apr 2025 — Present</span></div>
-            <div class="role">M.Sc. Cybersecurity · Saarbrücken, Germany</div>
-            <p>Graduate studies focused on blue team operations, SIEM and network traffic analysis. The programme works closely with the <b class="hl-text">CISPA Helmholtz Center for Information Security</b> on the same campus, and some of my lectures are taught by CISPA researchers.</p>
-            <div class="tags"><span>CISPA Helmholtz Center</span><span>Saarland Informatics Campus</span></div>
+            <div class="step-top"><h3 data-de="Universität des Saarlandes">Saarland University</h3><span class="when" data-de="Apr 2025 — heute">Apr 2025 — Present</span></div>
+            <div class="role" data-de="M.Sc. Cybersecurity · Saarbrücken, Deutschland">M.Sc. Cybersecurity · Saarbrücken, Germany</div>
+            <p data-de="Masterstudium mit Schwerpunkt auf Blue-Team-Operationen, SIEM und Netzwerkverkehrsanalyse. Der Studiengang arbeitet eng mit dem &lt;b class=&quot;hl-text&quot;&gt;CISPA Helmholtz-Zentrum für Informationssicherheit&lt;/b&gt; auf demselben Campus zusammen, und einige meiner Vorlesungen werden von CISPA-Forschenden gehalten.">Graduate studies focused on blue team operations, SIEM and network traffic analysis. The programme works closely with the <b class="hl-text">CISPA Helmholtz Center for Information Security</b> on the same campus, and some of my lectures are taught by CISPA researchers.</p>
+            <div class="tags"><span data-de="CISPA Helmholtz-Zentrum">CISPA Helmholtz Center</span><span>Saarland Informatics Campus</span></div>
             </div>
           </div>
           <div class="step has-logo reveal">
             <i class="org-logo thm-logo" aria-label="TryHackMe logo"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/tryhackme.svg" alt="" width="26" height="26"></i>
             <div>
-            <div class="step-top"><h3>TryHackMe</h3><span class="when">Dec 2025 — Present</span></div>
-            <div class="role">Hands-on labs · Gold league · Top 3%</div>
-            <p>SOC Level 1 training in threat detection, log analysis and incident response. PCAP analysis with Wireshark and tcpdump, and SIEM work in Splunk. Completed the Pre Security path.</p>
+            <div class="step-top"><h3>TryHackMe</h3><span class="when" data-de="Dez 2025 — heute">Dec 2025 — Present</span></div>
+            <div class="role" data-de="Praxis-Labs · Gold-Liga · Top 3 %">Hands-on labs · Gold league · Top 3%</div>
+            <p data-de="SOC-Level-1-Training in Bedrohungserkennung, Log-Analyse und Incident Response. PCAP-Analyse mit Wireshark und tcpdump sowie SIEM-Arbeit in Splunk. Pre-Security-Pfad abgeschlossen.">SOC Level 1 training in threat detection, log analysis and incident response. PCAP analysis with Wireshark and tcpdump, and SIEM work in Splunk. Completed the Pre Security path.</p>
             </div>
           </div>
           <details class="earlier reveal">
-            <summary><span>Earlier experience &amp; education</span><em>Joopitertoys · Aryorithm · Azad University</em>
+            <summary><span data-de="Frühere Erfahrung &amp;amp; Ausbildung">Earlier experience &amp; education</span><em>Joopitertoys · Aryorithm · Azad University</em>
               <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="earlier-body">
           <div class="step">
-            <div class="step-top"><h3>Joopitertoys.com</h3><span class="when">Jun 2024 — Dec 2024</span></div>
-            <div class="role">Team Lead, Website &amp; Content</div>
-            <p>Led the team that maintained and improved the e-commerce site, covering SEO and UI/UX. Ran regular content audits and quality checks, coordinated updates with management, and introduced structured workflows that made the team faster and cut error rates.</p>
+            <div class="step-top"><h3>Joopitertoys.com</h3><span class="when" data-de="Jun 2024 — Dez 2024">Jun 2024 — Dec 2024</span></div>
+            <div class="role" data-de="Teamleitung Website &amp;amp; Content">Team Lead, Website &amp; Content</div>
+            <p data-de="Leitung des Teams für Pflege und Weiterentwicklung der E-Commerce-Website, inklusive SEO und UI/UX. Regelmäßige Content-Audits und Qualitätsprüfungen, Abstimmung von Updates mit dem Management und Einführung strukturierter Abläufe, die das Team schneller machten und die Fehlerquote senkten.">Led the team that maintained and improved the e-commerce site, covering SEO and UI/UX. Ran regular content audits and quality checks, coordinated updates with management, and introduced structured workflows that made the team faster and cut error rates.</p>
           </div>
           <div class="step">
             <div class="step-top"><h3>Aryorithm</h3><span class="when">Jun 2023 — Jun 2024</span></div>
-            <div class="role">Front-End Developer (Internship) · Iran</div>
-            <p>Built interactive UI components in React and Tailwind CSS from Figma designs, as pixel-accurate responsive layouts. Took part in code reviews, debugging and QA in a Git-based workflow, and improved the performance and accessibility of existing components.</p>
+            <div class="role" data-de="Front-End-Entwickler (Praktikum) · Iran">Front-End Developer (Internship) · Iran</div>
+            <p data-de="Entwicklung interaktiver UI-Komponenten mit React und Tailwind CSS nach Figma-Designs als pixelgenaue, responsive Layouts. Mitarbeit an Code-Reviews, Debugging und QA in einem Git-basierten Workflow sowie Optimierung von Performance und Barrierefreiheit bestehender Komponenten.">Built interactive UI components in React and Tailwind CSS from Figma designs, as pixel-accurate responsive layouts. Took part in code reviews, debugging and QA in a Git-based workflow, and improved the performance and accessibility of existing components.</p>
           </div>
           <div class="step">
-            <div class="step-top"><h3>Azad University Lahijan</h3><span class="when">Oct 2019 — Feb 2024</span></div>
+            <div class="step-top"><h3>Azad University Lahijan</h3><span class="when" data-de="Okt 2019 — Feb 2024">Oct 2019 — Feb 2024</span></div>
             <div class="role">B.Sc. Computer Engineering · Iran</div>
           </div>
             </div>
@@ -505,19 +518,19 @@
 
         <div class="extras">
           <div class="panel reveal">
-            <div class="panel-title"><i></i>Certificates</div>
+            <div class="panel-title" data-de="&lt;i&gt;&lt;/i&gt;Zertifikate"><i></i>Certificates</div>
             <ul class="cert-list">
-              <li><i class="logo" aria-label="Microsoft"><svg viewBox="0 0 24 24"><path fill="#F25022" d="M1 1h10.5v10.5H1z"/><path fill="#7FBA00" d="M12.5 1H23v10.5H12.5z"/><path fill="#00A4EF" d="M1 12.5h10.5V23H1z"/><path fill="#FFB900" d="M12.5 12.5H23V23H12.5z"/></svg></i><div><b>Microsoft Certified: Cloud and AI Security Engineer Associate</b><span>Microsoft</span></div><span class="soon">In progress</span></li>
+              <li><i class="logo" aria-label="Microsoft"><svg viewBox="0 0 24 24"><path fill="#F25022" d="M1 1h10.5v10.5H1z"/><path fill="#7FBA00" d="M12.5 1H23v10.5H12.5z"/><path fill="#00A4EF" d="M1 12.5h10.5V23H1z"/><path fill="#FFB900" d="M12.5 12.5H23V23H12.5z"/></svg></i><div><b>Microsoft Certified: Cloud and AI Security Engineer Associate</b><span>Microsoft</span></div><span class="soon" data-de="In Arbeit">In progress</span></li>
               <li><i class="logo" aria-label="Google"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></i><div><b>Google IT Support Fundamentals</b><span>Google · Coursera</span></div></li>
               <li><i class="logo" aria-label="Google"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></i><div><b>The Bits and Bytes of Computer Networking</b><span>Google · Coursera</span></div></li>
               <li><i class="logo ibm" aria-label="IBM"><svg viewBox="0 0 48 20"><defs><pattern id="ibm-stripes" width="48" height="2.75" patternUnits="userSpaceOnUse"><rect width="48" height="1.9" fill="#0f62fe"/></pattern></defs><text x="24" y="17" text-anchor="middle" font-family="Inter Tight, Arial Black, Arial, sans-serif" font-weight="900" font-size="19" letter-spacing="-.5" fill="url(#ibm-stripes)">IBM</text></svg></i><div><b>Python for Data Science</b><span>IBM · Coursera</span></div></li>
             </ul>
           </div>
           <div class="panel reveal">
-            <div class="panel-title"><i></i>Writing</div>
+            <div class="panel-title" data-de="&lt;i&gt;&lt;/i&gt;Artikel"><i></i>Writing</div>
             <div class="article">
               <b>Splunk (SPL) Techniques for Log Analysis</b>
-              <p>A technical article on Splunk SPL for security analytics, with an analysis of real Windows logs to find anomalies.</p>
+              <p data-de="Ein Fachartikel über Splunk SPL für Security Analytics, mit einer Analyse echter Windows-Logs zur Erkennung von Anomalien.">A technical article on Splunk SPL for security analytics, with an analysis of real Windows logs to find anomalies.</p>
               <span class="where">Medium</span>
             </div>
           </div>
@@ -526,58 +539,58 @@
 
       <!-- Tools -->
       <section class="block" id="tools">
-        <h2 class="heading reveal">My <span class="dim">Toolkit</span></h2>
+        <h2 class="heading reveal" data-de="Mein &lt;span class=&quot;dim&quot;&gt;Toolkit&lt;/span&gt;">My <span class="dim">Toolkit</span></h2>
         <div class="tools reveal">
-          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/splunk.svg)"><i></i></div><div><b>Splunk</b><span>SIEM &amp; log search</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#005571;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/elastic.svg)"><i></i></div><div><b>Elastic Stack</b><span>SIEM &amp; log search</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#1679A7;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/wireshark.svg)"><i></i></div><div><b>Wireshark</b><span>Packet &amp; PCAP analysis</span></div></div>
-          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#2e7d32"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></svg></div><div><b>tcpdump</b><span>Packet capture</span></div></div>
-          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1f6fb2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></div><div><b>Nmap</b><span>Recon &amp; scanning</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#FF6633;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/burpsuite.svg)"><i></i></div><div><b>Burp Suite</b><span>Web app testing</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#2596CD;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/metasploit.svg)"><i></i></div><div><b>Metasploit</b><span>Exploitation framework</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#1F78D1;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/kalilinux.svg)"><i></i></div><div><b>Kali Linux</b><span>Pentest toolbox</span></div></div>
-          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24"><path fill="#0078D4" d="M2 4.3 10 3v8.4H2zM11 2.9 22 1.3v10.1H11zM2 12.4h8v8.6l-8-1.2zM11 12.4h11v10.3l-11-1.6z"/></svg></div><div><b>Active Directory</b><span>Windows identity</span></div></div>
-          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#c0392b"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></div><div><b>Autopsy</b><span>Digital forensics</span></div></div>
-          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#e67e22"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><b>PhishTool</b><span>Phishing analysis</span></div></div>
-          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#8a2be2"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg></div><div><b>John the Ripper · Hashcat</b><span>Password cracking</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/splunk.svg)"><i></i></div><div><b>Splunk</b><span data-de="SIEM &amp;amp; Log-Suche">SIEM &amp; log search</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#005571;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/elastic.svg)"><i></i></div><div><b>Elastic Stack</b><span data-de="SIEM &amp;amp; Log-Suche">SIEM &amp; log search</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#1679A7;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/wireshark.svg)"><i></i></div><div><b>Wireshark</b><span data-de="Paket- &amp;amp; PCAP-Analyse">Packet &amp; PCAP analysis</span></div></div>
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#2e7d32"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></svg></div><div><b>tcpdump</b><span data-de="Paketmitschnitt">Packet capture</span></div></div>
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1f6fb2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></div><div><b>Nmap</b><span data-de="Aufklärung &amp;amp; Scanning">Recon &amp; scanning</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#FF6633;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/burpsuite.svg)"><i></i></div><div><b>Burp Suite</b><span data-de="Webanwendungstests">Web app testing</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#2596CD;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/metasploit.svg)"><i></i></div><div><b>Metasploit</b><span data-de="Exploitation-Framework">Exploitation framework</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#1F78D1;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/kalilinux.svg)"><i></i></div><div><b>Kali Linux</b><span data-de="Pentest-Werkzeugkasten">Pentest toolbox</span></div></div>
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24"><path fill="#0078D4" d="M2 4.3 10 3v8.4H2zM11 2.9 22 1.3v10.1H11zM2 12.4h8v8.6l-8-1.2zM11 12.4h11v10.3l-11-1.6z"/></svg></div><div><b>Active Directory</b><span data-de="Windows-Identitäten">Windows identity</span></div></div>
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#c0392b"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></div><div><b>Autopsy</b><span data-de="Digitale Forensik">Digital forensics</span></div></div>
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#e67e22"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><b>PhishTool</b><span data-de="Phishing-Analyse">Phishing analysis</span></div></div>
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#8a2be2"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg></div><div><b>John the Ripper · Hashcat</b><span data-de="Passwort-Cracking">Password cracking</span></div></div>
         </div>
         <details class="earlier more-tools reveal">
-          <summary><span>Programming &amp; other tools</span><em>Python · PowerShell · Bash · Linux · Git · SQL and 6 more</em>
+          <summary><span data-de="Programmierung &amp;amp; weitere Tools">Programming &amp; other tools</span><em data-de="Python · PowerShell · Bash · Linux · Git · SQL und 6 weitere">Python · PowerShell · Bash · Linux · Git · SQL and 6 more</em>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div class="tools more-body">
-          <div class="tool"><div class="ico logo" style="--c:#3776AB;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg)"><i></i></div><div><b>Python</b><span>Security tooling</span></div></div>
-          <div class="tool"><div class="ico logo drawn" style="--tile:#012456"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 6 5-6 5M13 17h6"/></svg></div><div><b>PowerShell</b><span>Windows scripting</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#4EAA25;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/gnubash.svg)"><i></i></div><div><b>Bash</b><span>Scripting</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/linux.svg)"><i></i></div><div><b>Linux</b><span>Systems &amp; ops</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#F05032;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/git.svg)"><i></i></div><div><b>Git</b><span>Version control</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#4479A1;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mysql.svg)"><i></i></div><div><b>SQL</b><span>Databases</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#3776AB;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg)"><i></i></div><div><b>Python</b><span data-de="Security-Tools">Security tooling</span></div></div>
+          <div class="tool"><div class="ico logo drawn" style="--tile:#012456"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 6 5-6 5M13 17h6"/></svg></div><div><b>PowerShell</b><span data-de="Windows-Skripting">Windows scripting</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#4EAA25;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/gnubash.svg)"><i></i></div><div><b>Bash</b><span data-de="Skripting">Scripting</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/linux.svg)"><i></i></div><div><b>Linux</b><span data-de="Systeme &amp;amp; Betrieb">Systems &amp; ops</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#F05032;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/git.svg)"><i></i></div><div><b>Git</b><span data-de="Versionsverwaltung">Version control</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#4479A1;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mysql.svg)"><i></i></div><div><b>SQL</b><span data-de="Datenbanken">Databases</span></div></div>
           <div class="tool"><div class="ico logo" style="--c:#009688;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fastapi.svg)"><i></i></div><div><b>FastAPI</b><span>APIs &amp; dashboards</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#087EA4;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/react.svg)"><i></i></div><div><b>React</b><span>Front-end UI</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#087EA4;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/react.svg)"><i></i></div><div><b>React</b><span data-de="Frontend-UI">Front-end UI</span></div></div>
           <div class="tool"><div class="ico logo" style="--c:#06B6D4;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/tailwindcss.svg)"><i></i></div><div><b>Tailwind CSS</b><span>Styling</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/javascript.svg);--tile:#F7DF1E"><i></i></div><div><b>JavaScript</b><span>Programming</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openjdk.svg)"><i></i></div><div><b>Java</b><span>Programming</span></div></div>
-          <div class="tool"><div class="ico logo" style="--c:#00599C;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/cplusplus.svg)"><i></i></div><div><b>C++</b><span>Programming</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/javascript.svg);--tile:#F7DF1E"><i></i></div><div><b>JavaScript</b><span data-de="Programmierung">Programming</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openjdk.svg)"><i></i></div><div><b>Java</b><span data-de="Programmierung">Programming</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#00599C;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/cplusplus.svg)"><i></i></div><div><b>C++</b><span data-de="Programmierung">Programming</span></div></div>
           </div>
         </details>
       </section>
 
       <!-- Labs -->
       <section class="block" id="labs">
-        <h2 class="heading reveal">Hands-on <span class="dim">Labs</span></h2>
+        <h2 class="heading reveal" data-de="Praxis-&lt;span class=&quot;dim&quot;&gt;Labs&lt;/span&gt;">Hands-on <span class="dim">Labs</span></h2>
         <div class="dash-grid reveal">
 
           <!-- Profile card -->
           <div class="panel thm-profile">
             <div class="thm-avatar"><img src="assets/ali.webp" alt=""></div>
             <div class="thm-user">alivahshatnaak</div>
-            <div class="thm-rank">Rank: <b>Top 3%</b></div>
+            <div class="thm-rank" data-de="Rang: &lt;b&gt;Top 3 %&lt;/b&gt;">Rank: <b>Top 3%</b></div>
             <dl class="thm-rows">
-              <div><dt>League</dt><dd class="gold">Gold</dd></div>
-              <div><dt>Best streak</dt><dd class="hl">26 days</dd></div>
-              <div><dt>Paths done</dt><dd>Pre Security</dd></div>
-              <div><dt>Member since</dt><dd>Dec 2025</dd></div>
+              <div><dt data-de="Liga">League</dt><dd class="gold">Gold</dd></div>
+              <div><dt data-de="Beste Serie">Best streak</dt><dd class="hl" data-de="26 Tage">26 days</dd></div>
+              <div><dt data-de="Abgeschlossene Pfade">Paths done</dt><dd>Pre Security</dd></div>
+              <div><dt data-de="Mitglied seit">Member since</dt><dd data-de="Dez 2025">Dec 2025</dd></div>
             </dl>
-            <div class="thm-badges-head"><span>Badges</span><b>20+</b></div>
+            <div class="thm-badges-head"><span data-de="Abzeichen">Badges</span><b>20+</b></div>
             <div class="hexes">
               <span class="hex" style="--c:#1f6f3a" title="7 Day Streak">7d</span>
               <span class="hex" style="--c:#2b4fb8" title="SOC Apprentice">SOC</span>
@@ -591,13 +604,13 @@
 
           <div class="dash-right">
             <div class="mini-stats">
-              <div class="panel mini"><b data-count="373">373</b><span>Questions answered</span></div>
-              <div class="panel mini"><b data-count="1751">1,751</b><span>Events in 2026</span></div>
-              <div class="panel mini"><b data-count="50">50</b><span>Capability score</span></div>
+              <div class="panel mini"><b data-count="373">373</b><span data-de="Beantwortete Fragen">Questions answered</span></div>
+              <div class="panel mini"><b data-count="1751">1,751</b><span data-de="Aktivitäten 2026">Events in 2026</span></div>
+              <div class="panel mini"><b data-count="50">50</b><span data-de="Fähigkeitswert">Capability score</span></div>
             </div>
 
             <div class="panel">
-              <div class="panel-title"><i></i>Top tools</div>
+              <div class="panel-title" data-de="&lt;i&gt;&lt;/i&gt;Top-Tools"><i></i>Top tools</div>
               <div class="tool-bars">
                 <div><span>Splunk</span><em style="--w:100%"></em></div>
                 <div><span>URLScan.io</span><em style="--w:88%"></em></div>
@@ -606,31 +619,31 @@
                 <div><span>Windows</span><em style="--w:58%"></em></div>
                 <div><span>PhishTool</span><em style="--w:50%"></em></div>
               </div>
-              <p class="tool-more">Also: Linux · Web · Wireshark</p>
+              <p class="tool-more" data-de="Außerdem: Linux · Web · Wireshark">Also: Linux · Web · Wireshark</p>
             </div>
 
             <div class="panel">
-              <div class="panel-title"><i></i>Activity heatmap · 2026</div>
+              <div class="panel-title" data-de="&lt;i&gt;&lt;/i&gt;Aktivität · 2026"><i></i>Activity heatmap · 2026</div>
               <div class="heat-months" id="heat-months"></div><div class="heat" id="heat" role="img" aria-label="TryHackMe activity in 2026: 1,751 events, busiest in January, February, April, May and December"></div>
-              <div class="heat-legend">Less <span class="l0"></span><span class="l1"></span><span class="l2"></span><span class="l3"></span> More</div>
+              <div class="heat-legend" data-de="Weniger &lt;span class=&quot;l0&quot;&gt;&lt;/span&gt;&lt;span class=&quot;l1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;l2&quot;&gt;&lt;/span&gt;&lt;span class=&quot;l3&quot;&gt;&lt;/span&gt; Mehr">Less <span class="l0"></span><span class="l1"></span><span class="l2"></span><span class="l3"></span> More</div>
             </div>
           </div>
         </div>
-        <a class="thm-link reveal" href="https://tryhackme.com/p/alivahshatnaak" target="_blank" rel="noopener">View my TryHackMe profile
+        <a class="thm-link reveal" href="https://tryhackme.com/p/alivahshatnaak" target="_blank" rel="noopener"><span data-de="Mein TryHackMe-Profil ansehen">View my TryHackMe profile</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </section>
 
       <!-- Contact -->
       <section class="block" id="contact">
-        <h2 class="heading reveal">Get in <span class="dim">Touch</span></h2>
+        <h2 class="heading reveal" data-de="Kontakt &lt;span class=&quot;dim&quot;&gt;aufnehmen&lt;/span&gt;">Get in <span class="dim">Touch</span></h2>
         <form class="reveal" id="contact-form">
           <div class="row">
-            <label>Name<input name="name" required autocomplete="name"></label>
-            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+            <label><span data-de="Name">Name</span><input name="name" required autocomplete="name"></label>
+            <label><span data-de="E-Mail">Email</span><input name="email" type="email" required autocomplete="email"></label>
           </div>
-          <label>Subject<input name="topic" required placeholder="What's it about?"></label>
-          <label>Message<textarea name="message" required></textarea></label>
-          <button type="submit">Send message</button>
+          <label><span data-de="Betreff">Subject</span><input name="topic" required placeholder="What's it about?" data-de-placeholder="Worum geht es?"></label>
+          <label><span data-de="Nachricht">Message</span><textarea name="message" required></textarea></label>
+          <button type="submit" data-de="Nachricht senden">Send message</button>
         </form>
       </section>
     </main>
@@ -639,14 +652,14 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Blue Team</span><span class="o">✦</span><span>SOC</span><span class="o">✦</span><span>Network Security</span><span class="o">✦</span><span>Digital Forensics</span><span class="o">✦</span><span>Threat Detection</span><span class="o">✦</span><span>Windows &amp; AD</span><span class="o">✦</span>
-    <span>Blue Team</span><span class="o">✦</span><span>SOC</span><span class="o">✦</span><span>Network Security</span><span class="o">✦</span><span>Digital Forensics</span><span class="o">✦</span><span>Threat Detection</span><span class="o">✦</span><span>Windows &amp; AD</span><span class="o">✦</span>
+    <span>Blue Team</span><span class="o">✦</span><span>SOC</span><span class="o">✦</span><span data-de="Netzwerksicherheit">Network Security</span><span class="o">✦</span><span data-de="Digitale Forensik">Digital Forensics</span><span class="o">✦</span><span data-de="Bedrohungserkennung">Threat Detection</span><span class="o">✦</span><span>Windows &amp; AD</span><span class="o">✦</span>
+    <span>Blue Team</span><span class="o">✦</span><span>SOC</span><span class="o">✦</span><span data-de="Netzwerksicherheit">Network Security</span><span class="o">✦</span><span data-de="Digitale Forensik">Digital Forensics</span><span class="o">✦</span><span data-de="Bedrohungserkennung">Threat Detection</span><span class="o">✦</span><span>Windows &amp; AD</span><span class="o">✦</span>
   </div>
 </div>
 
 <div class="wrap">
   <footer>
-    <span>© <span id="year">2026</span> Ali Hajipour · Saarbrücken, Germany</span>
+    <span>© <span id="year">2026</span> Ali Hajipour · <span data-de="Saarbrücken, Deutschland">Saarbrücken, Germany</span></span>
     <span>"The quieter you become, the more you are able to hear."</span>
   </footer>
 </div>
@@ -716,7 +729,46 @@
     heat.appendChild(frag);
     const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     Object.entries(monthCol).forEach(([m, col]) => {
-      const el = document.createElement('span'); el.textContent = names[m]; el.style.gridColumn = (col + 1) + ' / span 3'; el.style.gridRow = '1'; months.appendChild(el);
+      const el = document.createElement('span'); el.textContent = names[m]; el.dataset.de = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'][m]; el.style.gridColumn = (col + 1) + ' / span 3'; el.style.gridRow = '1'; months.appendChild(el);
+    });
+  })();
+
+  // Language switch (English / German). The German text lives in data-de attributes.
+  (() => {
+    const btn = document.getElementById('lang-btn');
+    const desc = document.querySelector('meta[name="description"]');
+    const descDe = 'Ali Hajipour – Cyber Security Consultant und M.Sc.-Student Cybersecurity an der Universität des Saarlandes. Blue Team, SOC, Netzwerksicherheit und digitale Forensik.';
+    const descEn = desc.content;
+    const apply = (lang) => {
+      const de = lang === 'de';
+      document.documentElement.lang = de ? 'de' : 'en';
+      document.querySelectorAll('[data-de]').forEach(el => {
+        if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+        el.innerHTML = de ? el.dataset.de : el.dataset.en;
+      });
+      document.querySelectorAll('[data-de-placeholder]').forEach(el => {
+        if (el.dataset.enPlaceholder === undefined) el.dataset.enPlaceholder = el.placeholder;
+        el.placeholder = de ? el.dataset.dePlaceholder : el.dataset.enPlaceholder;
+      });
+      document.querySelectorAll('[data-de-label]').forEach(el => {
+        if (el.dataset.enLabel === undefined) el.dataset.enLabel = el.dataset.label;
+        el.dataset.label = de ? el.dataset.deLabel : el.dataset.enLabel;
+        el.setAttribute('aria-label', el.dataset.label);
+      });
+      desc.content = de ? descDe : descEn;
+      btn.textContent = de ? 'EN' : 'DE';
+      btn.setAttribute('aria-label', de ? 'Show in English' : 'Auf Deutsch anzeigen');
+    };
+    let lang = new URLSearchParams(location.search).get('lang');
+    if (lang !== 'de' && lang !== 'en') {
+      try { lang = localStorage.getItem('lang'); } catch (e) { lang = null; }
+    }
+    if (lang !== 'de' && lang !== 'en') lang = (navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en';
+    apply(lang);
+    btn.addEventListener('click', () => {
+      lang = document.documentElement.lang === 'de' ? 'en' : 'de';
+      apply(lang);
+      try { localStorage.setItem('lang', lang); } catch (e) {}
     });
   })();
 
@@ -733,7 +785,7 @@
   document.getElementById('contact-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
-    const subject = `${f.get('topic')} — from ${f.get('name')}`;
+    const subject = `${f.get('topic')} — ${document.documentElement.lang === 'de' ? 'von' : 'from'} ${f.get('name')}`;
     const body = `${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
     location.href = `mailto:alihajipour.it@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
