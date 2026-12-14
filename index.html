@@ -499,9 +499,13 @@
     html.ph-m .step p { font-size: 12px; line-height: 1.4; }
   }
   /* desktop: profile card fixed on the left, right column changes screen by screen */
-  html.ph-d .hero { padding-top: 0; align-items: center; }
+  html.ph-d, html.ph-d body { height: 100%; overflow: hidden; }
+  html.ph-d .hero { padding-top: 0; height: 100vh; align-items: center; }
   html.ph-d .profile-wrap { position: relative; top: 0; }
-  html.ph-d .main { padding: 96px 0 52px; transform-origin: 50% 0; }
+  html.ph-d .main { height: 100vh; box-sizing: border-box; padding: 96px 0 52px; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: none; transform-origin: 50% 0; }
+  html.ph-d .main::-webkit-scrollbar { display: none; }
+  html.ph-d .main > * { zoom: var(--fit, 1); }
   html.ph-d section.block { padding-top: 0; }
   html.ph-d .intro { margin-top: 0; }
   html.ph-d footer { padding: 0 0 22px; }
@@ -1047,16 +1051,24 @@
     const label = i => phases[i][root.lang === 'de' ? 'de' : 'en'];
     // Desktop: if a screen is still taller than the window, scale it down a little (never below 80%).
     const main = document.querySelector('.main');
+    const footer = document.querySelector('footer');
+    const footerHome = footer.parentElement;
+    // the element that scrolls: the right column on desktop, the page on phones
+    const scroller = () => (mode === 'd' ? main : document.scrollingElement);
+    const atEdge = dirn => {
+      const sc = scroller();
+      return dirn > 0 ? sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 : sc.scrollTop <= 2;
+    };
     const fit = () => {
-      main.style.zoom = '';
+      main.style.removeProperty('--fit');
       if (mode !== 'd') return;
       let z = 1;
       for (let k = 0; k < 4; k++) {
-        const over = document.documentElement.scrollHeight - innerHeight;
+        const over = main.scrollHeight - main.clientHeight;
         if (over <= 0) break;
-        const h = main.getBoundingClientRect().height;
+        const h = main.scrollHeight - 148;          // content height without the column's padding
         z = Math.max(0.8, z * (h - over - 2) / h);
-        main.style.zoom = z;
+        main.style.setProperty('--fit', z);
         if (z === 0.8) break;
       }
     };
@@ -1096,7 +1108,7 @@
       setTimeout(() => {
         index = target;
         render(false);
-        window.scrollTo(0, 0);
+        window.scrollTo(0, 0); main.scrollTop = 0;
         history.replaceState(null, '', '#' + phases[index].id);
         root.classList.add('pt-pre');
         root.classList.remove('pt-out');
@@ -1121,8 +1133,8 @@
     let sx = 0, sy = 0, st = 0, atTop = true, atBottom = true;
     addEventListener('touchstart', e => {
       const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
-      atTop = scrollY <= 2;
-      atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      atTop = atEdge(-1);
+      atBottom = atEdge(1);
     }, { passive: true });
     addEventListener('touchend', e => {
       if (!root.classList.contains('phased')) return;
@@ -1137,19 +1149,21 @@
     // wheel events after the fingers lift, so a new gesture only starts after a short pause.
     let lastWheel = 0, used = false, acc = 0, wheelLock = 0;
     addEventListener('wheel', e => {
-      if (!root.classList.contains('phased') || e.ctrlKey) return;
+      if (!root.classList.contains('phased') || e.ctrlKey || !e.deltaY) return;
       const now = Date.now();
       if (now - lastWheel > 200) { used = false; acc = 0; }
       lastWheel = now;
-      if (used || now < wheelLock) return;
-      const atT = scrollY <= 2, atB = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      if ((e.deltaY > 0 && !atB) || (e.deltaY < 0 && !atT)) { acc = 0; return; }   // let a tall screen scroll first
+      const dirn = e.deltaY > 0 ? 1 : -1;
+      const canScroll = !busy && !used && !atEdge(dirn);
+      if (canScroll) { acc = 0; return; }                    // a tall screen scrolls normally first
+      if (mode === 'd') e.preventDefault();                   // no native nudge or bounce on desktop
+      if (used || busy || now < wheelLock) return;
       acc += e.deltaY;
       if (Math.abs(acc) < 30) return;
       const c = cur(), n = c + (acc > 0 ? 1 : -1);
       used = true; acc = 0; wheelLock = now + 650;
       if (n >= 0 && n < phases.length) go(n);
-    }, { passive: true });
+    }, { passive: false });
     addEventListener('keydown', e => {
       if (!root.classList.contains('phased') || e.target.closest('input, textarea')) return;
       const k = e.key, c = cur();
@@ -1166,6 +1180,7 @@
       root.classList.toggle('phased', !!mode);
       root.classList.toggle('ph-m', mode === 'm');
       root.classList.toggle('ph-d', mode === 'd');
+      if (!mode) footerHome.appendChild(footer);
       document.querySelectorAll('[data-phase]').forEach(n => { delete n.dataset.phase; n.classList.remove('phase-on'); });
       document.querySelectorAll('.ph-stage').forEach(n => n.classList.remove('ph-stage'));
       sections.forEach(sec => sec.classList.remove('phase-empty'));
@@ -1174,7 +1189,8 @@
       phases.forEach(p => p.nodes.forEach(n => n.dataset.phase = p.id));
       // what fades: on desktop the right column (+ footer), on phones the whole page
       const wraps = [...document.querySelectorAll('.wrap')];
-      (mode === 'd' ? [document.querySelector('.main'), ...wraps.slice(1)] : wraps).forEach(n => n.classList.add('ph-stage'));
+      if (mode === 'd') main.appendChild(footer); else footerHome.appendChild(footer);
+      (mode === 'd' ? [main] : wraps).forEach(n => n.classList.add('ph-stage'));
       dots.innerHTML = phases.map((p, i) => `<button type="button" data-i="${i}"></button>`).join('');
       const found = phases.findIndex(p => p.id === keep);
       index = found >= 0 ? found : Math.max(0, phases.findIndex(p => p.nav === (phasesM.find(q => q.id === keep) || {}).nav));
