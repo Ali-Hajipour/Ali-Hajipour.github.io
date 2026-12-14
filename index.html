@@ -205,6 +205,11 @@
   .tool b { display: block; font-weight: 700; font-size: 16.5px; }
   .tool span { color: var(--muted); font-size: 14px; }
 
+  .tool .ico.logo { background: var(--tile, #fff); border-color: transparent; }
+  .tool .ico.logo i { width: 28px; height: 28px; background: var(--c); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+  .tool .ico.drawn svg { width: 28px; height: 28px; }
+  .more-tools { margin-top: 10px; }
+  .more-body { padding: 0 10px 10px; }
   /* thm dashboard */
   .dash-grid { display: grid; grid-template-columns: 250px 1fr; gap: 12px; align-items: stretch; }
   .dash-right { display: grid; gap: 12px; min-width: 0; }
@@ -522,21 +527,38 @@
       <!-- Tools -->
       <section class="block" id="tools">
         <h2 class="heading reveal">My <span class="dim">Toolkit</span></h2>
-        <div class="tools">
-          <div class="tool reveal"><div class="ico">Ws</div><div><b>Wireshark · tcpdump</b><span>Packet &amp; PCAP analysis</span></div></div>
-          <div class="tool reveal"><div class="ico">Sp</div><div><b>Splunk · Elastic Stack</b><span>SIEM &amp; log search</span></div></div>
-          <div class="tool reveal"><div class="ico">Bp</div><div><b>Burp Suite</b><span>Web app testing</span></div></div>
-          <div class="tool reveal"><div class="ico">Jr</div><div><b>John the Ripper · Hashcat</b><span>Password cracking</span></div></div>
-          <div class="tool reveal"><div class="ico">Nm</div><div><b>Nmap</b><span>Recon &amp; scanning</span></div></div>
-          <div class="tool reveal"><div class="ico">Ms</div><div><b>Metasploit</b><span>Exploitation framework</span></div></div>
-          <div class="tool reveal"><div class="ico">Au</div><div><b>Autopsy</b><span>Digital forensics</span></div></div>
-          <div class="tool reveal"><div class="ico">Ph</div><div><b>PhishTool</b><span>Phishing analysis</span></div></div>
-          <div class="tool reveal"><div class="ico">Ad</div><div><b>Active Directory</b><span>Windows identity</span></div></div>
-          <div class="tool reveal"><div class="ico">Py</div><div><b>Python</b><span>Security tooling</span></div></div>
-          <div class="tool reveal"><div class="ico">&gt;_</div><div><b>Linux · Bash · PowerShell</b><span>Scripting &amp; ops</span></div></div>
-          <div class="tool reveal"><div class="ico">Fa</div><div><b>FastAPI · React · Tailwind</b><span>Web dashboards &amp; UI</span></div></div>
-          <div class="tool reveal"><div class="ico">{}</div><div><b>Java · C++ · SQL · JavaScript</b><span>Other languages</span></div></div>
+        <div class="tools reveal">
+          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/splunk.svg)"><i></i></div><div><b>Splunk</b><span>SIEM &amp; log search</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#005571;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/elastic.svg)"><i></i></div><div><b>Elastic Stack</b><span>SIEM &amp; log search</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#1679A7;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/wireshark.svg)"><i></i></div><div><b>Wireshark</b><span>Packet &amp; PCAP analysis</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#3776AB;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg)"><i></i></div><div><b>Python</b><span>Security tooling</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#FF6633;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/burpsuite.svg)"><i></i></div><div><b>Burp Suite</b><span>Web app testing</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#2596CD;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/metasploit.svg)"><i></i></div><div><b>Metasploit</b><span>Exploitation framework</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#1F78D1;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/kalilinux.svg)"><i></i></div><div><b>Kali Linux</b><span>Pentest toolbox</span></div></div>
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24"><path fill="#0078D4" d="M2 4.3 10 3v8.4H2zM11 2.9 22 1.3v10.1H11zM2 12.4h8v8.6l-8-1.2zM11 12.4h11v10.3l-11-1.6z"/></svg></div><div><b>Active Directory</b><span>Windows identity</span></div></div>
         </div>
+        <details class="earlier more-tools reveal">
+          <summary><span>More tools</span><em>Nmap · tcpdump · Hashcat · Autopsy · Bash · Git · React and 9 more</em>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="tools more-body">
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1f6fb2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></div><div><b>Nmap</b><span>Recon &amp; scanning</span></div></div>
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#2e7d32"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></svg></div><div><b>tcpdump</b><span>Packet capture</span></div></div>
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#8a2be2"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg></div><div><b>John the Ripper · Hashcat</b><span>Password cracking</span></div></div>
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#c0392b"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></div><div><b>Autopsy</b><span>Digital forensics</span></div></div>
+          <div class="tool"><div class="ico logo drawn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#e67e22"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><b>PhishTool</b><span>Phishing analysis</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/linux.svg)"><i></i></div><div><b>Linux</b><span>Systems &amp; ops</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#4EAA25;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/gnubash.svg)"><i></i></div><div><b>Bash</b><span>Scripting</span></div></div>
+          <div class="tool"><div class="ico logo drawn" style="--tile:#012456"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 6 5-6 5M13 17h6"/></svg></div><div><b>PowerShell</b><span>Windows scripting</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#F05032;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/git.svg)"><i></i></div><div><b>Git</b><span>Version control</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#009688;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fastapi.svg)"><i></i></div><div><b>FastAPI</b><span>APIs &amp; dashboards</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#087EA4;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/react.svg)"><i></i></div><div><b>React</b><span>Front-end UI</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#06B6D4;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/tailwindcss.svg)"><i></i></div><div><b>Tailwind CSS</b><span>Styling</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openjdk.svg)"><i></i></div><div><b>Java</b><span>Programming</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#00599C;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/cplusplus.svg)"><i></i></div><div><b>C++</b><span>Programming</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#4479A1;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mysql.svg)"><i></i></div><div><b>SQL</b><span>Databases</span></div></div>
+          <div class="tool"><div class="ico logo" style="--c:#000000;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/javascript.svg);--tile:#F7DF1E"><i></i></div><div><b>JavaScript</b><span>Programming</span></div></div>
+          </div>
+        </details>
       </section>
 
       <!-- Labs -->
