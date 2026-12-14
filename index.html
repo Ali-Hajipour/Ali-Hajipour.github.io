@@ -292,6 +292,20 @@
   }
   button:hover { filter: brightness(1.08); }
 
+  .contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+  .contact-links a { display: grid; grid-template-columns: 22px 1fr; column-gap: 12px; align-items: center;
+    padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text);
+    text-decoration: none; transition: border-color .2s, background .2s, transform .2s; }
+  .contact-links a:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .contact-links svg { width: 22px; height: 22px; grid-row: span 2; color: var(--accent); }
+  .contact-links span { font-weight: 700; font-size: 15px; }
+  .contact-links em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .contact-links .cl-linkedin { background: #0A66C2; border-color: #0A66C2; color: #fff; }
+  .contact-links .cl-linkedin svg, .contact-links .cl-linkedin em { color: #fff; }
+  .contact-links .cl-linkedin em { opacity: .8; }
+  .contact-links .cl-linkedin:hover { background: #0b5cad; border-color: #fff; }
+  .foot-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .foot-link:hover { color: var(--accent); }
   footer { padding: 90px 0 40px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
   /* marquee */
@@ -400,6 +414,11 @@
   html.phased form { gap: 10px; }
   html.phased textarea { min-height: 96px; }
   html.phased footer > span:last-child { display: none; }
+  html.phased .contact-links { gap: 6px; margin-bottom: 14px; }
+  html.phased .contact-links a { grid-template-columns: 1fr; justify-items: center; row-gap: 4px; padding: 10px 4px; }
+  html.phased .contact-links svg { grid-row: auto; width: 20px; height: 20px; }
+  html.phased .contact-links span { font-size: 13px; }
+  html.phased .contact-links em { display: none; }
   html.phased .extras .panel { padding: 16px; }
   html.phased .cert-list { gap: 9px; }
   html.phased .cert-list li { padding-top: 9px; gap: 10px; grid-template-columns: 36px 1fr; }
@@ -507,7 +526,7 @@
         <p data-de="Cybersecurity Consultant und M.Sc.-Student mit Fokus auf Blue-Team-Arbeit und Code, der nicht nur funktioniert, sondern sicher ist.">Cybersecurity consultant and M.Sc. student, focused on blue team work and writing code that is secure, not just functional.</p>
         <div class="socials">
           <a href="https://github.com/Ali-Hajipour" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
-          <a href="https://linkedin.com/in/alihajipour-it" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+          <a href="https://www.linkedin.com/in/alihajipour-it/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
           <a href="https://tryhackme.com/p/alivahshatnaak" target="_blank" rel="noopener" aria-label="TryHackMe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 6-3 12"/></svg></a>
           <a href="mailto:alihajipour.it@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
         </div>
@@ -772,6 +791,11 @@
       <!-- Contact -->
       <section class="block" id="contact">
         <h2 class="heading reveal" data-de="Kontakt &lt;span class=&quot;dim&quot;&gt;aufnehmen&lt;/span&gt;">Get in <span class="dim">Touch</span></h2>
+        <div class="contact-links reveal">
+          <a class="cl-linkedin" href="https://www.linkedin.com/in/alihajipour-it/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg><span>LinkedIn</span><em>alihajipour-it</em></a>
+          <a href="https://github.com/Ali-Hajipour" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span><em>Ali-Hajipour</em></a>
+          <a href="https://tryhackme.com/p/alivahshatnaak" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13.5 6-3 12"/></svg><span>TryHackMe</span><em>alivahshatnaak</em></a>
+        </div>
         <form class="reveal" id="contact-form">
           <div class="row">
             <label><span data-de="Name">Name</span><input name="name" required autocomplete="name"></label>
@@ -795,7 +819,7 @@
 
 <div class="wrap">
   <footer>
-    <span>© <span id="year">2026</span> Ali Hajipour · <span data-de="Saarbrücken, Deutschland">Saarbrücken, Germany</span></span>
+    <span>© <span id="year">2026</span> Ali Hajipour · <span data-de="Saarbrücken, Deutschland">Saarbrücken, Germany</span> · <a class="foot-link" href="https://www.linkedin.com/in/alihajipour-it/" target="_blank" rel="noopener">LinkedIn</a></span>
     <span>"The quieter you become, the more you are able to hear."</span>
   </footer>
 </div>
