@@ -360,89 +360,90 @@
     .nav { gap: 2px; }
     .dash, .badge-dot { display: none; }
   }
-  /* ---------- phone: phases instead of one long scroll ---------- */
+  /* ---------- screen-by-screen mode (phones; desktop while DESKTOP_PHASES) ---------- */
   html.phased { scroll-behavior: auto; overflow-x: hidden; overflow-x: clip; overscroll-behavior-y: none; }
   html.phased body { overflow-x: hidden; overflow-x: clip; }
   html.phased [data-phase]:not(.phase-on), html.phased .marquee { display: none !important; }
   html.phased section.block.phase-empty { display: none; }
-  html.phased .wrap { width: auto; margin-left: 16px; margin-right: 28px; }
+  html.ph-m .wrap { width: auto; margin-left: 16px; margin-right: 28px; }
   /* compact layout so each phase fits one phone screen */
-  html.phased .heading { font-size: 30px; margin-bottom: 12px; }
-  html.phased .heading .dim { display: inline; }
-  html.phased .profile .photo { aspect-ratio: 1 / 1; }
-  html.phased .big { font-size: 44px; margin: 14px 0 0; }
-  html.phased .intro .lead { font-size: 15.5px; margin-top: 14px; }
-  html.phased .langs { margin-top: 14px; }
-  html.phased .stats { margin-top: 18px; }
-  html.phased .stat .label { margin-top: 4px; }
-  html.phased .stat .num { font-size: 30px; white-space: nowrap; }
-  html.phased .focus-cards { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
-  html.phased .focus { min-height: 0; padding: 12px 14px; border-radius: 14px; gap: 10px; }
-  html.phased .focus svg { width: 22px; height: 22px; }
-  html.phased .focus h3 { font-size: 13.5px; }
-  html.phased .projects { gap: 2px; }
-  html.phased .project { grid-template-columns: 52px 1fr; padding: 8px 4px; gap: 12px; }
-  html.phased .project h3 { font-size: 18px; }
-  html.phased .project p { font-size: 13.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  html.phased .project .tags { display: none; }
-  html.phased .thumb { border-radius: 12px; }
-  html.phased .thumb svg { width: 26px; height: 26px; }
-  html.phased .journey { gap: 8px; }
-  html.phased .step { padding: 11px 14px; }
-  html.phased .step .when { font-size: 11px; }
-  html.phased .step h3 { font-size: 18px; }
-  html.phased .step p { font-size: 13px; line-height: 1.45; margin-top: 6px; }
-  html.phased .step.thm-step { display: none !important; }
-  html.phased .earlier summary em { display: none; }
-  html.phased .step .role { font-size: 14px; }
-  html.phased .step .tags { display: none; }
-  html.phased .earlier summary { padding: 14px 16px; }
-  html.phased .extras { margin-top: 0; }
-  html.phased .tools { grid-template-columns: 1fr 1fr; gap: 6px; }
-  html.phased .tool { padding: 6px; gap: 10px; }
-  html.phased .tool .ico { width: 40px; height: 40px; border-radius: 10px; }
-  html.phased .tool .ico.logo i, html.phased .tool .ico.drawn svg { width: 22px; height: 22px; }
-  html.phased .tool b { font-size: 13.5px; line-height: 1.25; }
-  html.phased .tool span { display: none; }
-  html.phased .more-tools summary em { display: none; }
-  html.phased .thm-avatar { width: 64px; height: 64px; }
-  html.phased .thm-rows div { padding: 8px 0; }
-  html.phased .badge-names { display: none; }
-  html.phased .hex { width: 38px; height: 44px; font-size: 10px; }
-  html.phased .tool-bars { gap: 10px; }
-  html.phased .row { grid-template-columns: 1fr 1fr; gap: 10px; }
-  html.phased form { gap: 10px; }
-  html.phased textarea { min-height: 96px; }
-  html.phased footer > span:last-child { display: none; }
-  html.phased .contact-links { gap: 6px; margin-top: 12px; }
-  html.phased .contact-links a { grid-template-columns: 1fr; justify-items: center; row-gap: 4px; padding: 10px 4px; }
-  html.phased .contact-links svg { grid-row: auto; width: 20px; height: 20px; }
-  html.phased .contact-links span { font-size: 13px; }
-  html.phased .contact-links em { display: none; }
-  html.phased .extras .panel { padding: 16px; }
-  html.phased .cert-list { gap: 9px; }
-  html.phased .cert-list li { padding-top: 9px; gap: 10px; grid-template-columns: 36px 1fr; }
-  html.phased .cert-list .logo { width: 36px; height: 36px; }
-  html.phased .cert-list b { font-size: 14px; }
-  html.phased .cert-list div span { font-size: 12px; }
-  html.phased .article b { font-size: 17px; }
-  html.phased .article p { font-size: 13.5px; }
-  html.phased .intro .lead { font-size: 14.5px; line-height: 1.5; }
-  html.phased .langs { gap: 6px; }
-  html.phased .langs span { padding: 6px 11px; font-size: 13px; }
-  html.phased .hero { padding-top: 0; gap: 24px; }
-  html.phased .profile-wrap { margin-top: 90px; }
-  html.phased .intro { margin-top: 90px; }
-  html.phased section.block { padding-top: 90px; }
-  html.phased body { padding-bottom: 60px; }
-  html.phased footer { padding: 40px 0 0; }
+  html.ph-m .heading { font-size: 30px; margin-bottom: 12px; }
+  html.ph-m .heading .dim { display: inline; }
+  html.ph-m .profile .photo { aspect-ratio: 1 / 1; }
+  html.ph-m .big { font-size: 44px; margin: 14px 0 0; }
+  html.ph-m .intro .lead { font-size: 15.5px; margin-top: 14px; }
+  html.ph-m .langs { margin-top: 14px; }
+  html.ph-m .stats { margin-top: 18px; }
+  html.ph-m .stat .label { margin-top: 4px; }
+  html.ph-m .stat .num { font-size: 30px; white-space: nowrap; }
+  html.ph-m .focus-cards { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+  html.ph-m .focus { min-height: 0; padding: 12px 14px; border-radius: 14px; gap: 10px; }
+  html.ph-m .focus svg { width: 22px; height: 22px; }
+  html.ph-m .focus h3 { font-size: 13.5px; }
+  html.ph-m .projects { gap: 2px; }
+  html.ph-m .project { grid-template-columns: 52px 1fr; padding: 8px 4px; gap: 12px; }
+  html.ph-m .project h3 { font-size: 18px; }
+  html.ph-m .project p { font-size: 13.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  html.ph-m .project .tags { display: none; }
+  html.ph-m .project .arrow { display: none; }
+  html.ph-m .thumb { border-radius: 12px; }
+  html.ph-m .thumb svg { width: 26px; height: 26px; }
+  html.ph-m .journey { gap: 8px; }
+  html.ph-m .step { padding: 11px 14px; }
+  html.ph-m .step .when { font-size: 11px; }
+  html.ph-m .step h3 { font-size: 18px; }
+  html.ph-m .step p { font-size: 13px; line-height: 1.45; margin-top: 6px; }
+  html.ph-m .step.thm-step { display: none !important; }
+  html.ph-m .earlier summary em { display: none; }
+  html.ph-m .step .role { font-size: 14px; }
+  html.ph-m .step .tags { display: none; }
+  html.ph-m .earlier summary { padding: 14px 16px; }
+  html.ph-m .extras { margin-top: 0; }
+  html.ph-m .tools { grid-template-columns: 1fr 1fr; gap: 6px; }
+  html.ph-m .tool { padding: 6px; gap: 10px; }
+  html.ph-m .tool .ico { width: 40px; height: 40px; border-radius: 10px; }
+  html.ph-m .tool .ico.logo i, html.ph-m .tool .ico.drawn svg { width: 22px; height: 22px; }
+  html.ph-m .tool b { font-size: 13.5px; line-height: 1.25; }
+  html.ph-m .tool span { display: none; }
+  html.ph-m .more-tools summary em { display: none; }
+  html.ph-m .thm-avatar { width: 64px; height: 64px; }
+  html.ph-m .thm-rows div { padding: 8px 0; }
+  html.ph-m .badge-names { display: none; }
+  html.ph-m .hex { width: 38px; height: 44px; font-size: 10px; }
+  html.ph-m .tool-bars { gap: 10px; }
+  html.ph-m .row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  html.ph-m form { gap: 10px; }
+  html.ph-m textarea { min-height: 96px; }
+  html.ph-m footer > span:last-child { display: none; }
+  html.ph-m .contact-links { gap: 6px; margin-top: 12px; }
+  html.ph-m .contact-links a { grid-template-columns: 1fr; justify-items: center; row-gap: 4px; padding: 10px 4px; }
+  html.ph-m .contact-links svg { grid-row: auto; width: 20px; height: 20px; }
+  html.ph-m .contact-links span { font-size: 13px; }
+  html.ph-m .contact-links em { display: none; }
+  html.ph-m .extras .panel { padding: 16px; }
+  html.ph-m .cert-list { gap: 9px; }
+  html.ph-m .cert-list li { padding-top: 9px; gap: 10px; grid-template-columns: 36px 1fr; }
+  html.ph-m .cert-list .logo { width: 36px; height: 36px; }
+  html.ph-m .cert-list b { font-size: 14px; }
+  html.ph-m .cert-list div span { font-size: 12px; }
+  html.ph-m .article b { font-size: 17px; }
+  html.ph-m .article p { font-size: 13.5px; }
+  html.ph-m .intro .lead { font-size: 14.5px; line-height: 1.5; }
+  html.ph-m .langs { gap: 6px; }
+  html.ph-m .langs span { padding: 6px 11px; font-size: 13px; }
+  html.ph-m .hero { padding-top: 0; gap: 24px; }
+  html.ph-m .profile-wrap { margin-top: 90px; }
+  html.ph-m .intro { margin-top: 90px; }
+  html.ph-m section.block { padding-top: 90px; }
+  html.ph-m body { padding-bottom: 60px; }
+  html.ph-m footer { padding: 40px 0 0; }
   /* page change: current screen fades out, next one fades in */
-  html.phased .wrap { --pd: 1; will-change: opacity, transform;
+  html.phased .ph-stage { --pd: 1; will-change: opacity, transform;
     transition: opacity .5s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1); }
-  html.phased.pt-back .wrap { --pd: -1; }
-  html.phased.pt-out .wrap { opacity: 0; transform: translate3d(0, calc(var(--pd) * -40px), 0) scale(.985);
+  html.phased.pt-back .ph-stage { --pd: -1; }
+  html.phased.pt-out .ph-stage { opacity: 0; transform: translate3d(0, calc(var(--pd) * -40px), 0) scale(.985);
     transition: opacity .24s ease-in, transform .24s ease-in; }
-  html.phased.pt-pre .wrap { opacity: 0; transform: translate3d(0, calc(var(--pd) * 60px), 0) scale(.985); transition: none; }
+  html.phased.pt-pre .ph-stage { opacity: 0; transform: translate3d(0, calc(var(--pd) * 60px), 0) scale(.985); transition: none; }
   /* first screen only: "Scroll to see more" hint */
   .scroll-hint { display: none; }
   html.phased .scroll-hint {
@@ -467,36 +468,81 @@
     transition: height .35s cubic-bezier(.22,.61,.36,1), background .35s; }
   .pb-dots button.on { height: 30px; }
   .pb-dots button.on::before { height: 22px; background: var(--accent); }
-  @media (prefers-reduced-motion: reduce) { html.phased .scroll-hint svg { animation: none; } html.phased .wrap, html.phased.pt-out .wrap { transition: opacity .2s linear; transform: none !important; } }
+  @media (prefers-reduced-motion: reduce) { html.phased .scroll-hint svg { animation: none; } html.phased .ph-stage, html.phased.pt-out .ph-stage { transition: opacity .2s linear; transform: none !important; } }
   @media (max-height: 740px) {
-    html.phased .profile .photo { aspect-ratio: 4 / 3; }
-    html.phased .big { font-size: 40px; }
-    html.phased .focus { min-height: 84px; }
-    html.phased .stat .num { font-size: 28px; }
-    html.phased .article p { display: none; }
-    html.phased .thm-rows div { padding: 6px 0; }
-    html.phased .hexes { display: none; }
-    html.phased .nav { top: 8px; }
-    html.phased section.block { padding-top: 72px; }
-    html.phased .profile-wrap, html.phased .intro { margin-top: 72px; }
-    html.phased .heading { font-size: 26px; margin-bottom: 10px; }
-    html.phased .step p { font-size: 12.5px; }
-    html.phased .cert-list li { padding-top: 7px; }
-    html.phased .intro .lead { font-size: 13.5px; line-height: 1.45; margin-top: 10px; }
-    html.phased .big { font-size: 36px; margin-top: 10px; }
-    html.phased .langs { margin-top: 10px; }
-    html.phased .langs span { padding: 4px 9px; font-size: 12px; }
-    html.phased .stats { margin-top: 14px; }
-    html.phased .stat .label { font-size: 10px; }
-    html.phased .focus-cards { margin-top: 14px; }
-    html.phased .focus { padding: 10px 12px; gap: 6px; }
-    html.phased .focus h3 { font-size: 12px; }
-    html.phased .profile .photo { aspect-ratio: 16 / 11; }
-    html.phased .extras .panel { padding: 12px 14px; }
-    html.phased .cert-list { gap: 6px; }
-    html.phased .cert-list b { font-size: 13px; }
-    html.phased .step p { font-size: 12px; line-height: 1.4; }
+    html.ph-m .profile .photo { aspect-ratio: 4 / 3; }
+    html.ph-m .big { font-size: 40px; }
+    html.ph-m .focus { min-height: 84px; }
+    html.ph-m .stat .num { font-size: 28px; }
+    html.ph-m .article p { display: none; }
+    html.ph-m .thm-rows div { padding: 6px 0; }
+    html.ph-m .hexes { display: none; }
+    html.ph-m .nav { top: 8px; }
+    html.ph-m section.block { padding-top: 72px; }
+    html.ph-m .profile-wrap, html.ph-m .intro { margin-top: 72px; }
+    html.ph-m .heading { font-size: 26px; margin-bottom: 10px; }
+    html.ph-m .step p { font-size: 12.5px; }
+    html.ph-m .cert-list li { padding-top: 7px; }
+    html.ph-m .intro .lead { font-size: 13.5px; line-height: 1.45; margin-top: 10px; }
+    html.ph-m .big { font-size: 36px; margin-top: 10px; }
+    html.ph-m .langs { margin-top: 10px; }
+    html.ph-m .langs span { padding: 4px 9px; font-size: 12px; }
+    html.ph-m .stats { margin-top: 14px; }
+    html.ph-m .stat .label { font-size: 10px; }
+    html.ph-m .focus-cards { margin-top: 14px; }
+    html.ph-m .focus { padding: 10px 12px; gap: 6px; }
+    html.ph-m .focus h3 { font-size: 12px; }
+    html.ph-m .profile .photo { aspect-ratio: 16 / 11; }
+    html.ph-m .extras .panel { padding: 12px 14px; }
+    html.ph-m .cert-list { gap: 6px; }
+    html.ph-m .cert-list b { font-size: 13px; }
+    html.ph-m .step p { font-size: 12px; line-height: 1.4; }
   }
+  /* desktop: profile card fixed on the left, right column changes screen by screen */
+  html.ph-d .hero { padding-top: 0; align-items: center; }
+  html.ph-d .profile-wrap { position: relative; top: 0; }
+  html.ph-d .main { padding: 96px 0 52px; transform-origin: 50% 0; }
+  html.ph-d section.block { padding-top: 0; }
+  html.ph-d .intro { margin-top: 0; }
+  html.ph-d footer { padding: 0 0 22px; }
+  html.ph-d .heading { font-size: clamp(40px, 7vh, 66px); margin-bottom: 22px; }
+  html.ph-d .heading .dim { display: inline; }
+  /* desktop: a bit more compact so each screen fits the window */
+  html.ph-d .big { font-size: clamp(56px, min(9.5vw, 12.5vh), 116px); }
+  html.ph-d .intro p.lead { margin-top: 16px; }
+  html.ph-d .langs { margin-top: 16px; }
+  html.ph-d .stats { margin-top: 24px; }
+  html.ph-d .focus-cards { margin-top: 24px; }
+  html.ph-d .focus { min-height: 112px; padding: 18px 20px; gap: 12px; }
+  html.ph-d .projects { gap: 2px; }
+  html.ph-d .project { grid-template-columns: 76px 1fr auto; gap: 18px; padding: 8px 12px; }
+  html.ph-d .thumb svg { width: 32px; height: 32px; }
+  html.ph-d .project h3 { font-size: 21px; }
+  html.ph-d .project p { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  html.ph-d .project .tags { margin-top: 6px; }
+  html.ph-d .arrow { width: 30px; height: 30px; }
+  html.ph-d .journey { gap: 8px; }
+  html.ph-d .step { padding: 16px 20px; }
+  html.ph-d .step p { font-size: 14px; margin-top: 6px; }
+  html.ph-d .step .tags { margin-top: 8px; }
+  html.ph-d .extras { margin-top: 0; }
+  html.ph-d .tools { gap: 2px 10px; }
+  html.ph-d .tool { padding: 8px 12px; }
+  html.ph-d .tool .ico { width: 46px; height: 46px; }
+  html.ph-d textarea { min-height: 110px; }
+  html.ph-d .contact-links { margin-top: 16px; }
+  @media (max-height: 800px) {
+    html.ph-d .badge-names { display: none; }
+    html.ph-d .focus { min-height: 92px; }
+    html.ph-d .main { padding-top: 88px; padding-bottom: 46px; }
+  }
+  html.ph-d .pb-dots { right: 22px; }
+  html.ph-d .pb-dots button { width: 22px; height: 18px; }
+  html.ph-d .pb-dots button.on { height: 36px; }
+  html.ph-d .pb-dots button.on::before { height: 28px; }
+  html.ph-d .pb-dots button:hover::before { background: #888; }
+  html.ph-d .pb-dots button.on:hover::before { background: var(--accent); }
+  html.ph-d .scroll-hint { bottom: 22px; }
 </style>
 </head>
 <body>
@@ -953,10 +999,13 @@
   });
   // Phone layout: one section ("phase") at a time, fading from one to the next.
   (() => {
-    const mq = matchMedia('(max-width: 700px)');
+    // Screen-by-screen mode. Phones always; desktop too while DESKTOP_PHASES is true
+    // (set it to false to bring back the normal scrolling desktop page).
+    const DESKTOP_PHASES = true;
+    const mq = matchMedia('(max-width: 900px)');
     const root = document.documentElement;
     // nav = which nav icon is highlighted for this phase
-    const phases = [
+    const phasesM = [
       { id: 'home',     nav: 0, en: 'Home',         de: 'Start',        els: ['.profile-wrap'] },
       { id: 'about',    nav: 0, en: 'About',        de: 'Über mich',    els: ['.intro', '.stats', '.focus-cards'] },
       { id: 'projects', nav: 1, en: 'Projects',     de: 'Projekte',     els: ['#projects'] },
@@ -967,18 +1016,28 @@
       { id: 'activity', nav: 4, en: 'Activity',     de: 'Aktivität',    els: ['#labs .dash-right > .panel', '#labs .thm-link'] },
       { id: 'contact',  nav: 5, en: 'Contact',      de: 'Kontakt',      els: ['#contact', 'footer'] },
     ];
-    phases.forEach(p => p.nodes = p.els.flatMap(sel => [...document.querySelectorAll(sel)]));
-    phases.forEach(p => p.nodes.forEach(n => n.dataset.phase = p.id));
+    // Desktop: the profile card stays on the left the whole time; the right side changes.
+    const phasesD = [
+      { id: 'home',     nav: 0, en: 'Home',         de: 'Start',        els: ['.intro', '.stats', '.focus-cards'] },
+      { id: 'projects', nav: 1, en: 'Projects',     de: 'Projekte',     els: ['#projects'] },
+      { id: 'journey',  nav: 2, en: 'Journey',      de: 'Werdegang',    els: ['#journey .heading', '#journey .journey'] },
+      { id: 'certs',    nav: 2, en: 'Certificates', de: 'Zertifikate',  els: ['#journey .extras'] },
+      { id: 'tools',    nav: 3, en: 'Toolkit',      de: 'Toolkit',      els: ['#tools'] },
+      { id: 'labs',     nav: 4, en: 'Labs',         de: 'Labs',         els: ['#labs'] },
+      { id: 'contact',  nav: 5, en: 'Contact',      de: 'Kontakt',      els: ['#contact', 'footer'] },
+    ];
+    [...phasesM, ...phasesD].forEach(p => p.nodes = p.els.flatMap(sel => [...document.querySelectorAll(sel)]));
+    let phases = phasesM;
     const sections = [...document.querySelectorAll('section.block')];
     const navLinks = [...document.querySelectorAll('.nav a')];
-    let index = Math.max(0, phases.findIndex(p => '#' + p.id === location.hash));
+    let index = 0;
     let dir = 1;
 
     // Progress dots (vertical rail) and the first-screen "scroll to see more" hint
     const dots = document.createElement('div');
     dots.className = 'pb-dots';
-    dots.innerHTML = phases.map((p, i) => `<button type="button" data-i="${i}"></button>`).join('');
     document.body.appendChild(dots);
+    dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
     const hint = document.createElement('button');
     hint.type = 'button';
     hint.className = 'scroll-hint';
@@ -986,6 +1045,23 @@
     document.body.appendChild(hint);
     hint.addEventListener('click', () => go(cur() + 1));
     const label = i => phases[i][root.lang === 'de' ? 'de' : 'en'];
+    // Desktop: if a screen is still taller than the window, scale it down a little (never below 80%).
+    const main = document.querySelector('.main');
+    const fit = () => {
+      main.style.zoom = '';
+      if (mode !== 'd') return;
+      let z = 1;
+      for (let k = 0; k < 4; k++) {
+        const over = document.documentElement.scrollHeight - innerHeight;
+        if (over <= 0) break;
+        const h = main.getBoundingClientRect().height;
+        z = Math.max(0.8, z * (h - over - 2) / h);
+        main.style.zoom = z;
+        if (z === 0.8) break;
+      }
+    };
+    let fitTimer;
+    addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fit, 150); });
 
     const render = (animate) => {
       phases.forEach((p, i) => p.nodes.forEach(n => {
@@ -997,6 +1073,7 @@
         b.classList.toggle('on', i === index);
         b.setAttribute('aria-label', label(i));
       });
+      fit();
       hint.querySelector('span').textContent = root.lang === 'de' ? 'Scrollen für mehr' : 'Scroll to see more';
       hint.classList.toggle('hide', index !== 0);
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
@@ -1036,7 +1113,6 @@
       if (!root.classList.contains('phased')) return;
       e.preventDefault(); go(phases.findIndex(p => p.nav === i));
     }));
-    dots.querySelectorAll('button').forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
     document.getElementById('lang-btn').addEventListener('click', () => render(false));
 
     // Swipe up = next screen, swipe down = previous (like a full-page vertical slider).
@@ -1057,24 +1133,53 @@
       if (dy < 0 && atBottom && c < phases.length - 1) go(c + 1);
       if (dy > 0 && atTop && c > 0) go(c - 1);
     }, { passive: true });
-    // Mouse wheel / trackpad on a narrow desktop window
-    let wheelLock = 0;
+    // Mouse wheel / trackpad: one screen per scroll gesture. Trackpads keep firing
+    // wheel events after the fingers lift, so a new gesture only starts after a short pause.
+    let lastWheel = 0, used = false, acc = 0, wheelLock = 0;
     addEventListener('wheel', e => {
-      if (!root.classList.contains('phased') || Math.abs(e.deltaY) < 20 || Date.now() < wheelLock) return;
+      if (!root.classList.contains('phased') || e.ctrlKey) return;
+      const now = Date.now();
+      if (now - lastWheel > 200) { used = false; acc = 0; }
+      lastWheel = now;
+      if (used || now < wheelLock) return;
       const atT = scrollY <= 2, atB = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      const c = cur();
-      if (e.deltaY > 0 && atB && c < phases.length - 1) { wheelLock = Date.now() + 900; go(c + 1); }
-      if (e.deltaY < 0 && atT && c > 0) { wheelLock = Date.now() + 900; go(c - 1); }
+      if ((e.deltaY > 0 && !atB) || (e.deltaY < 0 && !atT)) { acc = 0; return; }   // let a tall screen scroll first
+      acc += e.deltaY;
+      if (Math.abs(acc) < 30) return;
+      const c = cur(), n = c + (acc > 0 ? 1 : -1);
+      used = true; acc = 0; wheelLock = now + 650;
+      if (n >= 0 && n < phases.length) go(n);
     }, { passive: true });
     addEventListener('keydown', e => {
       if (!root.classList.contains('phased') || e.target.closest('input, textarea')) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') go(cur() + 1);
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') go(cur() - 1);
+      const k = e.key, c = cur();
+      if ((k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'ArrowRight') && c < phases.length - 1) { e.preventDefault(); go(c + 1); }
+      if ((k === 'ArrowUp' || k === 'PageUp' || k === 'ArrowLeft') && c > 0) { e.preventDefault(); go(c - 1); }
     });
 
+    let mode = null;
     const sync = () => {
-      root.classList.toggle('phased', mq.matches);
-      if (mq.matches) { render(false); window.scrollTo(0, 0); }
+      const next = mq.matches ? 'm' : (DESKTOP_PHASES ? 'd' : null);
+      if (next === mode) return;
+      const keep = mode ? phases[index].id : location.hash.slice(1);
+      mode = next;
+      root.classList.toggle('phased', !!mode);
+      root.classList.toggle('ph-m', mode === 'm');
+      root.classList.toggle('ph-d', mode === 'd');
+      document.querySelectorAll('[data-phase]').forEach(n => { delete n.dataset.phase; n.classList.remove('phase-on'); });
+      document.querySelectorAll('.ph-stage').forEach(n => n.classList.remove('ph-stage'));
+      sections.forEach(sec => sec.classList.remove('phase-empty'));
+      if (!mode) return;
+      phases = mode === 'm' ? phasesM : phasesD;
+      phases.forEach(p => p.nodes.forEach(n => n.dataset.phase = p.id));
+      // what fades: on desktop the right column (+ footer), on phones the whole page
+      const wraps = [...document.querySelectorAll('.wrap')];
+      (mode === 'd' ? [document.querySelector('.main'), ...wraps.slice(1)] : wraps).forEach(n => n.classList.add('ph-stage'));
+      dots.innerHTML = phases.map((p, i) => `<button type="button" data-i="${i}"></button>`).join('');
+      const found = phases.findIndex(p => p.id === keep);
+      index = found >= 0 ? found : Math.max(0, phases.findIndex(p => p.nav === (phasesM.find(q => q.id === keep) || {}).nav));
+      render(false);
+      window.scrollTo(0, 0);
     };
     addEventListener('hashchange', () => {
       const i = phases.findIndex(p => '#' + p.id === location.hash);
