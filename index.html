@@ -73,6 +73,9 @@
     transition: background .2s, color .2s;
   }
   .lang-btn:hover { background: var(--surface-2); color: var(--accent); filter: none; }
+  .lang-btn { display: grid; place-items: center; }
+  .lang-btn .flag { width: 24px; height: 16px; border-radius: 3px; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.18); transition: transform .2s; }
+  .lang-btn:hover .flag { transform: scale(1.12); }
   html[lang="de"] .step.current h3::after { content: "Aktuell"; }
 
   /* ---------- hero ---------- */
@@ -487,7 +490,7 @@
   <a href="#labs" data-label="Labs" data-de-label="Labs" aria-label="Labs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></a>
   <a href="#contact" data-label="Contact" data-de-label="Kontakt" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
   <span class="nav-sep" aria-hidden="true"></span>
-  <button type="button" class="lang-btn" id="lang-btn" aria-label="Auf Deutsch anzeigen">DE</button>
+  <button type="button" class="lang-btn" id="lang-btn" aria-label="Auf Deutsch anzeigen" title="Deutsch"><svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" y="0" fill="#000"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg></button>
 </nav>
 
 <div class="wrap">
@@ -869,6 +872,8 @@
   // Language switch (English / German). The German text lives in data-de attributes.
   (() => {
     const btn = document.getElementById('lang-btn');
+    const FLAG_DE = '<svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" y="0" fill="#000"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg>';
+    const FLAG_EN = '<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukc)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>';
     const desc = document.querySelector('meta[name="description"]');
     const descDe = 'Ali Hajipour – Cyber Security Consultant und M.Sc.-Student Cybersecurity an der Universität des Saarlandes. Blue Team, SOC, Netzwerksicherheit und digitale Forensik.';
     const descEn = desc.content;
@@ -889,7 +894,8 @@
         el.setAttribute('aria-label', el.dataset.label);
       });
       desc.content = de ? descDe : descEn;
-      btn.textContent = de ? 'EN' : 'DE';
+      btn.innerHTML = de ? FLAG_EN : FLAG_DE;
+      btn.title = de ? 'English' : 'Deutsch';
       btn.setAttribute('aria-label', de ? 'Show in English' : 'Auf Deutsch anzeigen');
     };
     let lang = new URLSearchParams(location.search).get('lang');
