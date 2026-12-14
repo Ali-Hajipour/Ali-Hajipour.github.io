@@ -157,6 +157,8 @@
   .step .when { font-family: var(--mono); font-size: 13px; color: var(--accent); }
   .step .role { font-weight: 600; margin-top: 2px; }
   .step p { color: var(--muted); font-size: 15px; margin-top: 10px; }
+  .step.current { border-color: var(--accent); background: linear-gradient(135deg, rgba(255,74,28,.12), var(--surface) 60%); }
+  .step.current h3::after { content: "Now"; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 2px 8px; margin-left: 10px; vertical-align: middle; }
   .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .cert-list { list-style: none; display: grid; gap: 12px; }
   .cert-list li { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; border-top: 1px solid var(--line); padding-top: 12px; }
@@ -426,6 +428,10 @@
       <section class="block" id="journey">
         <h2 class="heading reveal">My <span class="dim">Journey</span></h2>
         <div class="journey">
+          <div class="step current reveal">
+            <div class="step-top"><h3>metafinanz</h3><span class="when">Jun 2026 — Present</span></div>
+            <div class="role">Cyber Security Consultant · Work Study · Munich</div>
+          </div>
           <div class="step reveal">
             <div class="step-top"><h3>Saarland University</h3><span class="when">Apr 2025 — Present</span></div>
             <div class="role">M.Sc. Cybersecurity · Saarbrücken, Germany</div>
