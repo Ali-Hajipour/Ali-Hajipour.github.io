@@ -349,6 +349,7 @@
   html.phased body { overflow-x: hidden; overflow-x: clip; }
   html.phased [data-phase]:not(.phase-on), html.phased .marquee { display: none !important; }
   html.phased section.block.phase-empty { display: none; }
+  html.phased .wrap { width: auto; margin-left: 16px; margin-right: 28px; }
   /* compact layout so each phase fits one phone screen */
   html.phased .heading { font-size: 30px; margin-bottom: 12px; }
   html.phased .heading .dim { display: inline; }
@@ -433,9 +434,18 @@
   .pb-prev { width: 44px; height: 44px; padding: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); display: grid; place-items: center; }
   .pb-prev:disabled { opacity: .3; cursor: default; }
   .pb-prev svg, .pb-next svg { width: 20px; height: 20px; }
-  .pb-dots { display: flex; gap: 6px; }
-  .pb-dots button { width: 7px; height: 7px; padding: 0; border-radius: 99px; background: #444; transition: width .25s, background .25s; }
-  .pb-dots button.on { width: 20px; background: var(--accent); }
+  /* vertical progress rail on the right edge: shows the page moves down */
+  .pb-dots { display: none; }
+  html.phased .pb-dots {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    position: fixed; right: 2px; top: 50%; transform: translateY(-50%); z-index: 60;
+  }
+  .pb-dots button { width: 16px; height: 14px; padding: 0; border: 0; background: none; cursor: pointer;
+    display: grid; place-items: center; transition: height .35s cubic-bezier(.22,.61,.36,1); }
+  .pb-dots button::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: #4a4a4a;
+    transition: height .35s cubic-bezier(.22,.61,.36,1), background .35s; }
+  .pb-dots button.on { height: 30px; }
+  .pb-dots button.on::before { height: 22px; background: var(--accent); }
   .pb-next { height: 44px; padding: 0 12px 0 16px; border-radius: 12px; background: var(--accent); color: #fff; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
   @media (prefers-reduced-motion: reduce) { html.phased .wrap, html.phased.pt-out .wrap { transition: opacity .2s linear; transform: none !important; } }
   @media (max-height: 740px) {
@@ -945,6 +955,8 @@
       + '<div class="pb-dots">' + phases.map((p, i) => `<button type="button" aria-label="${p.id}" data-i="${i}"></button>`).join('') + '</div>'
       + '<button type="button" class="pb-next"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>';
     document.body.appendChild(bar);
+    const dots = bar.querySelector('.pb-dots');
+    document.body.appendChild(dots);
     const label = i => phases[i][root.lang === 'de' ? 'de' : 'en'];
 
     const render = (animate) => {
@@ -953,7 +965,7 @@
       }));
       navLinks.forEach((a, i) => a.classList.toggle('active', i === phases[index].nav));
       sections.forEach(sec => sec.classList.toggle('phase-empty', !sec.classList.contains('phase-on') && !sec.querySelector('.phase-on')));
-      bar.querySelectorAll('.pb-dots button').forEach((b, i) => {
+      dots.querySelectorAll('button').forEach((b, i) => {
         b.classList.toggle('on', i === index);
         b.setAttribute('aria-label', label(i));
       });
@@ -1001,7 +1013,7 @@
     }));
     bar.querySelector('.pb-prev').addEventListener('click', () => go(cur() - 1));
     bar.querySelector('.pb-next').addEventListener('click', () => go(cur() + 1));
-    bar.querySelectorAll('.pb-dots button').forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
+    dots.querySelectorAll('button').forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
     document.getElementById('lang-btn').addEventListener('click', () => render(false));
 
     // Swipe up = next screen, swipe down = previous (like a full-page vertical slider).
