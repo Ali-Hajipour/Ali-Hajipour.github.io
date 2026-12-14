@@ -345,7 +345,7 @@
   }
   /* ---------- phone: phases instead of one long scroll ---------- */
   .phase-bar { display: none; }
-  html.phased { scroll-behavior: auto; overflow-x: hidden; overflow-x: clip; }
+  html.phased { scroll-behavior: auto; overflow-x: hidden; overflow-x: clip; overscroll-behavior-y: none; }
   html.phased body { overflow-x: hidden; overflow-x: clip; }
   html.phased [data-phase]:not(.phase-on), html.phased .marquee { display: none !important; }
   html.phased section.block.phase-empty { display: none; }
@@ -418,9 +418,9 @@
   html.phased .wrap { --pd: 1; will-change: opacity, transform;
     transition: opacity .5s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1); }
   html.phased.pt-back .wrap { --pd: -1; }
-  html.phased.pt-out .wrap { opacity: 0; transform: translate3d(calc(var(--pd) * -14px), 0, 0) scale(.985);
+  html.phased.pt-out .wrap { opacity: 0; transform: translate3d(0, calc(var(--pd) * -40px), 0) scale(.985);
     transition: opacity .24s ease-in, transform .24s ease-in; }
-  html.phased.pt-pre .wrap { opacity: 0; transform: translate3d(calc(var(--pd) * 22px), 0, 0) scale(.985); transition: none; }
+  html.phased.pt-pre .wrap { opacity: 0; transform: translate3d(0, calc(var(--pd) * 60px), 0) scale(.985); transition: none; }
   html.phased .phase-bar .pb-next span { transition: opacity .3s ease; }
   html.phased.pt-out .phase-bar .pb-next span { opacity: 0; }
   html.phased .phase-bar {
@@ -941,9 +941,9 @@
     // Bottom bar: back / dots / next
     const bar = document.createElement('div');
     bar.className = 'phase-bar';
-    bar.innerHTML = '<button type="button" class="pb-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>'
+    bar.innerHTML = '<button type="button" class="pb-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>'
       + '<div class="pb-dots">' + phases.map((p, i) => `<button type="button" aria-label="${p.id}" data-i="${i}"></button>`).join('') + '</div>'
-      + '<button type="button" class="pb-next"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>';
+      + '<button type="button" class="pb-next"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>';
     document.body.appendChild(bar);
     const label = i => phases[i][root.lang === 'de' ? 'de' : 'en'];
 
@@ -1004,19 +1004,37 @@
     bar.querySelectorAll('.pb-dots button').forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
     document.getElementById('lang-btn').addEventListener('click', () => render(false));
 
-    // Swipe left / right to change phase
-    let sx = 0, sy = 0, st = 0;
-    addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+    // Swipe up = next screen, swipe down = previous (like a full-page vertical slider).
+    // If a screen is taller than the phone (an open dropdown), it scrolls normally first
+    // and only changes screen once you're at its top or bottom edge.
+    let sx = 0, sy = 0, st = 0, atTop = true, atBottom = true;
+    addEventListener('touchstart', e => {
+      const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+      atTop = scrollY <= 2;
+      atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    }, { passive: true });
     addEventListener('touchend', e => {
       if (!root.classList.contains('phased')) return;
-      if (e.target.closest('input, textarea, .heat-months, .heat')) return;
+      if (e.target.closest('input, textarea, .phase-bar')) return;
       const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st < 700) go(cur() + (dx < 0 ? 1 : -1));
+      if (Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.3 || Date.now() - st > 800) return;
+      const c = cur();
+      if (dy < 0 && atBottom && c < phases.length - 1) go(c + 1);
+      if (dy > 0 && atTop && c > 0) go(c - 1);
+    }, { passive: true });
+    // Mouse wheel / trackpad on a narrow desktop window
+    let wheelLock = 0;
+    addEventListener('wheel', e => {
+      if (!root.classList.contains('phased') || Math.abs(e.deltaY) < 20 || Date.now() < wheelLock) return;
+      const atT = scrollY <= 2, atB = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const c = cur();
+      if (e.deltaY > 0 && atB && c < phases.length - 1) { wheelLock = Date.now() + 900; go(c + 1); }
+      if (e.deltaY < 0 && atT && c > 0) { wheelLock = Date.now() + 900; go(c - 1); }
     }, { passive: true });
     addEventListener('keydown', e => {
       if (!root.classList.contains('phased') || e.target.closest('input, textarea')) return;
-      if (e.key === 'ArrowRight') go(cur() + 1);
-      if (e.key === 'ArrowLeft') go(cur() - 1);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') go(cur() + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') go(cur() - 1);
     });
 
     const sync = () => {
