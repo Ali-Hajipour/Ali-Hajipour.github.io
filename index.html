@@ -414,10 +414,15 @@
   html.phased section.block { padding-top: 90px; }
   html.phased body { padding-bottom: 76px; }
   html.phased footer { padding: 40px 0 0; }
-  html.phased .phase-fwd { animation: phaseFwd .45s cubic-bezier(.2,.7,.2,1) both; }
-  html.phased .phase-back { animation: phaseBack .45s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes phaseFwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
-  @keyframes phaseBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+  /* page change: current screen fades out, next one fades in */
+  html.phased .wrap { --pd: 1; will-change: opacity, transform;
+    transition: opacity .5s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1); }
+  html.phased.pt-back .wrap { --pd: -1; }
+  html.phased.pt-out .wrap { opacity: 0; transform: translate3d(calc(var(--pd) * -14px), 0, 0) scale(.985);
+    transition: opacity .24s ease-in, transform .24s ease-in; }
+  html.phased.pt-pre .wrap { opacity: 0; transform: translate3d(calc(var(--pd) * 22px), 0, 0) scale(.985); transition: none; }
+  html.phased .phase-bar .pb-next span { transition: opacity .3s ease; }
+  html.phased.pt-out .phase-bar .pb-next span { opacity: 0; }
   html.phased .phase-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 60;
@@ -432,7 +437,7 @@
   .pb-dots button { width: 7px; height: 7px; padding: 0; border-radius: 99px; background: #444; transition: width .25s, background .25s; }
   .pb-dots button.on { width: 20px; background: var(--accent); }
   .pb-next { height: 44px; padding: 0 12px 0 16px; border-radius: 12px; background: var(--accent); color: #fff; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
-  @media (prefers-reduced-motion: reduce) { html.phased .phase-fwd, html.phased .phase-back { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { html.phased .wrap, html.phased.pt-out .wrap { transition: opacity .2s linear; transform: none !important; } }
   @media (max-height: 740px) {
     html.phased .profile .photo { aspect-ratio: 4 / 3; }
     html.phased .big { font-size: 40px; }
@@ -945,8 +950,6 @@
     const render = (animate) => {
       phases.forEach((p, i) => p.nodes.forEach(n => {
         n.classList.toggle('phase-on', i === index);
-        n.classList.remove('phase-fwd', 'phase-back');
-        if (i === index && animate) { void n.offsetWidth; n.classList.add(dir > 0 ? 'phase-fwd' : 'phase-back'); }
       }));
       navLinks.forEach((a, i) => a.classList.toggle('active', i === phases[index].nav));
       sections.forEach(sec => sec.classList.toggle('phase-empty', !sec.classList.contains('phase-on') && !sec.querySelector('.phase-on')));
@@ -962,22 +965,42 @@
       next.classList.toggle('to-start', last);
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
     };
+    // Smooth page change: fade the current screen out, swap, fade the next one in.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let target = null, busy = false;
+    const OUT_MS = 240;
+    const cur = () => (busy && target !== null ? target : index);
     const go = (i) => {
       i = (i + phases.length) % phases.length;
-      if (i === index) return;
-      dir = i > index ? 1 : -1;
-      index = i;
-      window.scrollTo(0, 0);
-      history.replaceState(null, '', '#' + phases[index].id);
-      render(true);
+      if (i === index && !busy) return;
+      target = i;
+      if (busy) return;                       // a change is running; it will pick up the latest target
+      busy = true;
+      dir = target > index ? 1 : -1;
+      root.classList.toggle('pt-back', dir < 0);
+      root.classList.add('pt-out');
+      setTimeout(() => {
+        index = target;
+        render(false);
+        window.scrollTo(0, 0);
+        history.replaceState(null, '', '#' + phases[index].id);
+        root.classList.add('pt-pre');
+        root.classList.remove('pt-out');
+        void document.body.offsetWidth;       // commit the start position before fading in
+        requestAnimationFrame(() => {
+          root.classList.remove('pt-pre');
+          busy = false;
+          if (target !== index) go(target);
+        });
+      }, reduce.matches ? 120 : OUT_MS);
     };
 
     navLinks.forEach((a, i) => a.addEventListener('click', e => {
       if (!root.classList.contains('phased')) return;
       e.preventDefault(); go(phases.findIndex(p => p.nav === i));
     }));
-    bar.querySelector('.pb-prev').addEventListener('click', () => go(index - 1));
-    bar.querySelector('.pb-next').addEventListener('click', () => go(index + 1));
+    bar.querySelector('.pb-prev').addEventListener('click', () => go(cur() - 1));
+    bar.querySelector('.pb-next').addEventListener('click', () => go(cur() + 1));
     bar.querySelectorAll('.pb-dots button').forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
     document.getElementById('lang-btn').addEventListener('click', () => render(false));
 
@@ -988,12 +1011,12 @@
       if (!root.classList.contains('phased')) return;
       if (e.target.closest('input, textarea, .heat-months, .heat')) return;
       const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st < 700) go(index + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st < 700) go(cur() + (dx < 0 ? 1 : -1));
     }, { passive: true });
     addEventListener('keydown', e => {
       if (!root.classList.contains('phased') || e.target.closest('input, textarea')) return;
-      if (e.key === 'ArrowRight') go(index + 1);
-      if (e.key === 'ArrowLeft') go(index - 1);
+      if (e.key === 'ArrowRight') go(cur() + 1);
+      if (e.key === 'ArrowLeft') go(cur() - 1);
     });
 
     const sync = () => {
