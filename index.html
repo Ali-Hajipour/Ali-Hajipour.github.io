@@ -162,6 +162,8 @@
   .step.has-logo { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
   .org-logo { width: 48px; height: 48px; border-radius: 12px; background: #fff; display: grid; place-items: center; font-style: normal; }
   .org-logo svg { width: 38px; height: 38px; }
+  .org-logo img { max-width: 76%; max-height: 80%; object-fit: contain; }
+  .hl-text { color: var(--text); font-weight: 600; }
   .thm-logo { background: #212c42; }
   .thm-logo img { filter: invert(1); }
   .earlier { border: 1px dashed var(--line); border-radius: 18px; }
@@ -458,11 +460,12 @@
             </div>
           </div>
           <div class="step has-logo reveal">
-            <i class="org-logo" aria-label="Saarland University logo"><svg viewBox="0 0 40 40"><g fill="#003c71"><path d="M9 6l5.5 4.5c3.6-1.3 7.4-1.3 11 0L31 6v14c0 3.6-1.8 6-4 7.4H13C10.8 26 9 23.6 9 20z"/><path d="M4 15c2 0 4 2 5 5v7H4zM36 15c-2 0-4 2-5 5v7h5z"/><rect x="9.5" y="28.5" width="2.4" height="8" rx=".6"/><rect x="13.7" y="28.5" width="2.4" height="8" rx=".6"/><rect x="17.9" y="28.5" width="2.4" height="8" rx=".6"/><rect x="22.1" y="28.5" width="2.4" height="8" rx=".6"/><rect x="26.3" y="28.5" width="2.4" height="8" rx=".6"/></g><circle cx="15.5" cy="15.5" r="3.6" fill="#fff"/><circle cx="24.5" cy="15.5" r="3.6" fill="#fff"/><circle cx="15.5" cy="15.5" r="1.7" fill="#003c71"/><circle cx="24.5" cy="15.5" r="1.7" fill="#003c71"/><path d="M18.6 19.6h2.8L20 22.6z" fill="#fff"/></svg></i>
+            <i class="org-logo" aria-label="Saarland University logo"><img src="assets/saarland-owl.png" alt="" width="34" height="38"></i>
             <div>
             <div class="step-top"><h3>Saarland University</h3><span class="when">Apr 2025 — Present</span></div>
             <div class="role">M.Sc. Cybersecurity · Saarbrücken, Germany</div>
-            <p>Graduate studies focused on blue team operations, SIEM and network traffic analysis.</p>
+            <p>Graduate studies focused on blue team operations, SIEM and network traffic analysis. The programme works closely with the <b class="hl-text">CISPA Helmholtz Center for Information Security</b> on the same campus, and some of my lectures are taught by CISPA researchers.</p>
+            <div class="tags"><span>CISPA Helmholtz Center</span><span>Saarland Informatics Campus</span></div>
             </div>
           </div>
           <div class="step has-logo reveal">
