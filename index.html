@@ -159,11 +159,14 @@
   .step p { color: var(--muted); font-size: 15px; margin-top: 10px; }
   .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .cert-list { list-style: none; display: grid; gap: 12px; }
-  .cert-list li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 12px; }
+  .cert-list li { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; border-top: 1px solid var(--line); padding-top: 12px; }
   .cert-list li:first-child { border-top: 0; padding-top: 0; }
-  .cert-list b { font-weight: 600; font-size: 15px; }
-  .cert-list span { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .cert-list .soon { color: var(--accent); }
+  .cert-list .logo { width: 40px; height: 40px; border-radius: 10px; background: #fff; display: grid; place-items: center; }
+  .cert-list .logo svg { width: 22px; height: 22px; }
+  .cert-list .logo.ibm svg { width: 32px; height: 16px; }
+  .cert-list b { font-weight: 600; font-size: 15px; display: block; line-height: 1.35; }
+  .cert-list div span { color: var(--muted); font-size: 13px; }
+  .cert-list .soon { color: var(--accent); font-size: 12px; white-space: nowrap; border: 1px solid var(--accent); border-radius: 999px; padding: 2px 9px; }
   .article b { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.01em; line-height: 1.2; display: block; }
   .article p { color: var(--muted); font-size: 15px; margin-top: 8px; }
   .article .where { display: inline-block; margin-top: 12px; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--muted); }
@@ -286,7 +289,8 @@
     .thumb svg { width: 32px; height: 32px; }
     .tools { grid-template-columns: 1fr; }
     .extras { grid-template-columns: 1fr; }
-    .cert-list li { flex-direction: column; gap: 2px; }
+    .cert-list li { grid-template-columns: 40px 1fr; }
+    .cert-list .soon { grid-column: 2; justify-self: start; }
     .mini-stats { gap: 8px; }
     .mini { padding: 16px 6px; }
     .mini span { font-size: 10px; }
@@ -452,10 +456,10 @@
           <div class="panel reveal">
             <div class="panel-title"><i></i>Certificates</div>
             <ul class="cert-list">
-              <li><b>Google IT Support Fundamentals</b><span>Coursera</span></li>
-              <li><b>The Bits and Bytes of Computer Networking</b><span>Google · Coursera</span></li>
-              <li><b>Python for Data Science</b><span>IBM · Coursera</span></li>
-              <li><b>CompTIA Security+</b><span class="soon">In progress</span></li>
+              <li><i class="logo" aria-label="Microsoft"><svg viewBox="0 0 24 24"><path fill="#F25022" d="M1 1h10.5v10.5H1z"/><path fill="#7FBA00" d="M12.5 1H23v10.5H12.5z"/><path fill="#00A4EF" d="M1 12.5h10.5V23H1z"/><path fill="#FFB900" d="M12.5 12.5H23V23H12.5z"/></svg></i><div><b>Microsoft Certified: Cloud and AI Security Engineer Associate</b><span>Microsoft</span></div><span class="soon">In progress</span></li>
+              <li><i class="logo" aria-label="Google"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></i><div><b>Google IT Support Fundamentals</b><span>Google · Coursera</span></div></li>
+              <li><i class="logo" aria-label="Google"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></i><div><b>The Bits and Bytes of Computer Networking</b><span>Google · Coursera</span></div></li>
+              <li><i class="logo ibm" aria-label="IBM"><svg viewBox="0 0 48 20"><defs><pattern id="ibm-stripes" width="48" height="2.75" patternUnits="userSpaceOnUse"><rect width="48" height="1.9" fill="#0f62fe"/></pattern></defs><text x="24" y="17" text-anchor="middle" font-family="Inter Tight, Arial Black, Arial, sans-serif" font-weight="900" font-size="19" letter-spacing="-.5" fill="url(#ibm-stripes)">IBM</text></svg></i><div><b>Python for Data Science</b><span>IBM · Coursera</span></div></li>
             </ul>
           </div>
           <div class="panel reveal">
