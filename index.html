@@ -308,6 +308,7 @@
     .marquee-track { animation: none; }
   }
 
+
   /* ---------- responsive ---------- */
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 96px; }
@@ -341,6 +342,125 @@
     .lang-btn { height: 38px; min-width: 38px; padding: 0 8px; }
     .nav { gap: 2px; }
     .dash, .badge-dot { display: none; }
+  }
+  /* ---------- phone: phases instead of one long scroll ---------- */
+  .phase-bar { display: none; }
+  html.phased { scroll-behavior: auto; overflow-x: hidden; overflow-x: clip; }
+  html.phased body { overflow-x: hidden; overflow-x: clip; }
+  html.phased [data-phase]:not(.phase-on), html.phased .marquee { display: none !important; }
+  html.phased section.block.phase-empty { display: none; }
+  /* compact layout so each phase fits one phone screen */
+  html.phased .heading { font-size: 30px; margin-bottom: 12px; }
+  html.phased .heading .dim { display: inline; }
+  html.phased .profile .photo { aspect-ratio: 1 / 1; }
+  html.phased .big { font-size: 44px; margin: 14px 0 0; }
+  html.phased .intro .lead { font-size: 15.5px; margin-top: 14px; }
+  html.phased .langs { margin-top: 14px; }
+  html.phased .stats { margin-top: 18px; }
+  html.phased .stat .label { margin-top: 4px; }
+  html.phased .stat .num { font-size: 30px; white-space: nowrap; }
+  html.phased .focus-cards { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+  html.phased .focus { min-height: 0; padding: 12px 14px; border-radius: 14px; gap: 10px; }
+  html.phased .focus svg { width: 22px; height: 22px; }
+  html.phased .focus h3 { font-size: 13.5px; }
+  html.phased .projects { gap: 2px; }
+  html.phased .project { grid-template-columns: 52px 1fr; padding: 8px 4px; gap: 12px; }
+  html.phased .project h3 { font-size: 18px; }
+  html.phased .project p { font-size: 13.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  html.phased .project .tags { display: none; }
+  html.phased .thumb { border-radius: 12px; }
+  html.phased .thumb svg { width: 26px; height: 26px; }
+  html.phased .journey { gap: 8px; }
+  html.phased .step { padding: 11px 14px; }
+  html.phased .step .when { font-size: 11px; }
+  html.phased .step h3 { font-size: 18px; }
+  html.phased .step p { font-size: 13px; line-height: 1.45; margin-top: 6px; }
+  html.phased .step.thm-step { display: none !important; }
+  html.phased .earlier summary em { display: none; }
+  html.phased .step .role { font-size: 14px; }
+  html.phased .step .tags { display: none; }
+  html.phased .earlier summary { padding: 14px 16px; }
+  html.phased .extras { margin-top: 0; }
+  html.phased .tools { grid-template-columns: 1fr 1fr; gap: 6px; }
+  html.phased .tool { padding: 6px; gap: 10px; }
+  html.phased .tool .ico { width: 40px; height: 40px; border-radius: 10px; }
+  html.phased .tool .ico.logo i, html.phased .tool .ico.drawn svg { width: 22px; height: 22px; }
+  html.phased .tool b { font-size: 13.5px; line-height: 1.25; }
+  html.phased .tool span { display: none; }
+  html.phased .more-tools summary em { display: none; }
+  html.phased .thm-avatar { width: 64px; height: 64px; }
+  html.phased .thm-rows div { padding: 8px 0; }
+  html.phased .badge-names { display: none; }
+  html.phased .hex { width: 38px; height: 44px; font-size: 10px; }
+  html.phased .tool-bars { gap: 10px; }
+  html.phased .row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  html.phased form { gap: 10px; }
+  html.phased textarea { min-height: 96px; }
+  html.phased footer > span:last-child { display: none; }
+  html.phased .extras .panel { padding: 16px; }
+  html.phased .cert-list { gap: 9px; }
+  html.phased .cert-list li { padding-top: 9px; gap: 10px; grid-template-columns: 36px 1fr; }
+  html.phased .cert-list .logo { width: 36px; height: 36px; }
+  html.phased .cert-list b { font-size: 14px; }
+  html.phased .cert-list div span { font-size: 12px; }
+  html.phased .article b { font-size: 17px; }
+  html.phased .article p { font-size: 13.5px; }
+  html.phased .intro .lead { font-size: 14.5px; line-height: 1.5; }
+  html.phased .langs { gap: 6px; }
+  html.phased .langs span { padding: 6px 11px; font-size: 13px; }
+  html.phased .hero { padding-top: 0; gap: 24px; }
+  html.phased .profile-wrap { margin-top: 90px; }
+  html.phased .intro { margin-top: 90px; }
+  html.phased section.block { padding-top: 90px; }
+  html.phased body { padding-bottom: 76px; }
+  html.phased footer { padding: 40px 0 0; }
+  html.phased .phase-fwd { animation: phaseFwd .45s cubic-bezier(.2,.7,.2,1) both; }
+  html.phased .phase-back { animation: phaseBack .45s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes phaseFwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+  @keyframes phaseBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+  html.phased .phase-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 60;
+    padding: 8px; border-radius: 18px; border: 1px solid var(--line);
+    background: rgba(24,24,24,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .phase-bar button { font: inherit; border: 0; cursor: pointer; filter: none; }
+  .pb-prev { width: 44px; height: 44px; padding: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); display: grid; place-items: center; }
+  .pb-prev:disabled { opacity: .3; cursor: default; }
+  .pb-prev svg, .pb-next svg { width: 20px; height: 20px; }
+  .pb-dots { display: flex; gap: 6px; }
+  .pb-dots button { width: 7px; height: 7px; padding: 0; border-radius: 99px; background: #444; transition: width .25s, background .25s; }
+  .pb-dots button.on { width: 20px; background: var(--accent); }
+  .pb-next { height: 44px; padding: 0 12px 0 16px; border-radius: 12px; background: var(--accent); color: #fff; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { html.phased .phase-fwd, html.phased .phase-back { animation: none; } }
+  @media (max-height: 740px) {
+    html.phased .profile .photo { aspect-ratio: 4 / 3; }
+    html.phased .big { font-size: 40px; }
+    html.phased .focus { min-height: 84px; }
+    html.phased .stat .num { font-size: 28px; }
+    html.phased .article p { display: none; }
+    html.phased .thm-rows div { padding: 6px 0; }
+    html.phased .hexes { display: none; }
+    html.phased .nav { top: 8px; }
+    html.phased section.block { padding-top: 72px; }
+    html.phased .profile-wrap, html.phased .intro { margin-top: 72px; }
+    html.phased .heading { font-size: 26px; margin-bottom: 10px; }
+    html.phased .step p { font-size: 12.5px; }
+    html.phased .cert-list li { padding-top: 7px; }
+    html.phased .intro .lead { font-size: 13.5px; line-height: 1.45; margin-top: 10px; }
+    html.phased .big { font-size: 36px; margin-top: 10px; }
+    html.phased .langs { margin-top: 10px; }
+    html.phased .langs span { padding: 4px 9px; font-size: 12px; }
+    html.phased .stats { margin-top: 14px; }
+    html.phased .stat .label { font-size: 10px; }
+    html.phased .focus-cards { margin-top: 14px; }
+    html.phased .focus { padding: 10px 12px; gap: 6px; }
+    html.phased .focus h3 { font-size: 12px; }
+    html.phased .profile .photo { aspect-ratio: 16 / 11; }
+    html.phased .extras .panel { padding: 12px 14px; }
+    html.phased .cert-list { gap: 6px; }
+    html.phased .cert-list b { font-size: 13px; }
+    html.phased .step p { font-size: 12px; line-height: 1.4; }
   }
 </style>
 </head>
@@ -486,7 +606,7 @@
             <div class="tags"><span data-de="CISPA Helmholtz-Zentrum">CISPA Helmholtz Center</span><span>Saarland Informatics Campus</span></div>
             </div>
           </div>
-          <div class="step has-logo reveal">
+          <div class="step has-logo thm-step reveal">
             <i class="org-logo thm-logo" aria-label="TryHackMe logo"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/tryhackme.svg" alt="" width="26" height="26"></i>
             <div>
             <div class="step-top"><h3>TryHackMe</h3><span class="when" data-de="Dez 2025 — heute">Dec 2025 — Present</span></div>
@@ -776,6 +896,7 @@
   const links = [...document.querySelectorAll('.nav a')];
   const targets = links.map(a => document.querySelector(a.getAttribute('href')));
   addEventListener('scroll', () => {
+    if (document.documentElement.classList.contains('phased')) return;
     let current = 0;
     targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < innerHeight * 0.4) current = i; });
     links.forEach((a, i) => a.classList.toggle('active', i === current));
@@ -789,6 +910,104 @@
     const body = `${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
     location.href = `mailto:alihajipour.it@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
+  // Phone layout: one section ("phase") at a time, fading from one to the next.
+  (() => {
+    const mq = matchMedia('(max-width: 700px)');
+    const root = document.documentElement;
+    // nav = which nav icon is highlighted for this phase
+    const phases = [
+      { id: 'home',     nav: 0, en: 'Home',         de: 'Start',        els: ['.profile-wrap'] },
+      { id: 'about',    nav: 0, en: 'About',        de: 'Über mich',    els: ['.intro', '.stats', '.focus-cards'] },
+      { id: 'projects', nav: 1, en: 'Projects',     de: 'Projekte',     els: ['#projects'] },
+      { id: 'journey',  nav: 2, en: 'Journey',      de: 'Werdegang',    els: ['#journey .heading', '#journey .journey'] },
+      { id: 'certs',    nav: 2, en: 'Certificates', de: 'Zertifikate',  els: ['#journey .extras'] },
+      { id: 'tools',    nav: 3, en: 'Toolkit',      de: 'Toolkit',      els: ['#tools'] },
+      { id: 'labs',     nav: 4, en: 'Labs',         de: 'Labs',         els: ['#labs .heading', '#labs .thm-profile', '#labs .mini-stats'] },
+      { id: 'activity', nav: 4, en: 'Activity',     de: 'Aktivität',    els: ['#labs .dash-right > .panel', '#labs .thm-link'] },
+      { id: 'contact',  nav: 5, en: 'Contact',      de: 'Kontakt',      els: ['#contact', 'footer'] },
+    ];
+    phases.forEach(p => p.nodes = p.els.flatMap(sel => [...document.querySelectorAll(sel)]));
+    phases.forEach(p => p.nodes.forEach(n => n.dataset.phase = p.id));
+    const sections = [...document.querySelectorAll('section.block')];
+    const navLinks = [...document.querySelectorAll('.nav a')];
+    let index = Math.max(0, phases.findIndex(p => '#' + p.id === location.hash));
+    let dir = 1;
+
+    // Bottom bar: back / dots / next
+    const bar = document.createElement('div');
+    bar.className = 'phase-bar';
+    bar.innerHTML = '<button type="button" class="pb-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>'
+      + '<div class="pb-dots">' + phases.map((p, i) => `<button type="button" aria-label="${p.id}" data-i="${i}"></button>`).join('') + '</div>'
+      + '<button type="button" class="pb-next"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>';
+    document.body.appendChild(bar);
+    const label = i => phases[i][root.lang === 'de' ? 'de' : 'en'];
+
+    const render = (animate) => {
+      phases.forEach((p, i) => p.nodes.forEach(n => {
+        n.classList.toggle('phase-on', i === index);
+        n.classList.remove('phase-fwd', 'phase-back');
+        if (i === index && animate) { void n.offsetWidth; n.classList.add(dir > 0 ? 'phase-fwd' : 'phase-back'); }
+      }));
+      navLinks.forEach((a, i) => a.classList.toggle('active', i === phases[index].nav));
+      sections.forEach(sec => sec.classList.toggle('phase-empty', !sec.classList.contains('phase-on') && !sec.querySelector('.phase-on')));
+      bar.querySelectorAll('.pb-dots button').forEach((b, i) => {
+        b.classList.toggle('on', i === index);
+        b.setAttribute('aria-label', label(i));
+      });
+      bar.querySelector('.pb-prev').disabled = index === 0;
+      const next = bar.querySelector('.pb-next');
+      const last = index === phases.length - 1;
+      next.querySelector('span').textContent = last ? label(0) : label(index + 1);
+      next.setAttribute('aria-label', next.querySelector('span').textContent);
+      next.classList.toggle('to-start', last);
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    };
+    const go = (i) => {
+      i = (i + phases.length) % phases.length;
+      if (i === index) return;
+      dir = i > index ? 1 : -1;
+      index = i;
+      window.scrollTo(0, 0);
+      history.replaceState(null, '', '#' + phases[index].id);
+      render(true);
+    };
+
+    navLinks.forEach((a, i) => a.addEventListener('click', e => {
+      if (!root.classList.contains('phased')) return;
+      e.preventDefault(); go(phases.findIndex(p => p.nav === i));
+    }));
+    bar.querySelector('.pb-prev').addEventListener('click', () => go(index - 1));
+    bar.querySelector('.pb-next').addEventListener('click', () => go(index + 1));
+    bar.querySelectorAll('.pb-dots button').forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
+    document.getElementById('lang-btn').addEventListener('click', () => render(false));
+
+    // Swipe left / right to change phase
+    let sx = 0, sy = 0, st = 0;
+    addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+    addEventListener('touchend', e => {
+      if (!root.classList.contains('phased')) return;
+      if (e.target.closest('input, textarea, .heat-months, .heat')) return;
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st < 700) go(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    addEventListener('keydown', e => {
+      if (!root.classList.contains('phased') || e.target.closest('input, textarea')) return;
+      if (e.key === 'ArrowRight') go(index + 1);
+      if (e.key === 'ArrowLeft') go(index - 1);
+    });
+
+    const sync = () => {
+      root.classList.toggle('phased', mq.matches);
+      if (mq.matches) { render(false); window.scrollTo(0, 0); }
+    };
+    addEventListener('hashchange', () => {
+      const i = phases.findIndex(p => '#' + p.id === location.hash);
+      if (i >= 0 && root.classList.contains('phased')) go(i);
+    });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+
 </script>
 </body>
 </html>
