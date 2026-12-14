@@ -157,7 +157,16 @@
   .step .when { font-family: var(--mono); font-size: 13px; color: var(--accent); }
   .step .role { font-weight: 600; margin-top: 2px; }
   .step p { color: var(--muted); font-size: 15px; margin-top: 10px; }
-  .step.placeholder { background: transparent; border-style: dashed; color: var(--muted); text-align: center; font-size: 14px; }
+  .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .cert-list { list-style: none; display: grid; gap: 12px; }
+  .cert-list li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 12px; }
+  .cert-list li:first-child { border-top: 0; padding-top: 0; }
+  .cert-list b { font-weight: 600; font-size: 15px; }
+  .cert-list span { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .cert-list .soon { color: var(--accent); }
+  .article b { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.01em; line-height: 1.2; display: block; }
+  .article p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  .article .where { display: inline-block; margin-top: 12px; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--muted); }
 
   /* tools */
   .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -276,6 +285,8 @@
     .project h3 { font-size: 20px; }
     .thumb svg { width: 32px; height: 32px; }
     .tools { grid-template-columns: 1fr; }
+    .extras { grid-template-columns: 1fr; }
+    .cert-list li { flex-direction: column; gap: 2px; }
     .mini-stats { gap: 8px; }
     .mini { padding: 16px 6px; }
     .mini span { font-size: 10px; }
@@ -322,12 +333,12 @@
     <main class="main">
       <!-- Intro -->
       <div class="intro reveal">
-        <span class="status"><i></i>Open to SOC internships &amp; security roles</span>
+        <span class="status"><i></i>Open to SOC internships &amp; working-student jobs · remote OK</span>
         <h2 class="big" style="margin-top:22px">Cyber&shy;security <span class="dim">Consultant</span></h2>
         <p class="lead">I study Cybersecurity at Saarland University and spend my free time in hands-on labs. I like taking systems apart to understand them, then building tools that make them easier to defend.</p>
         <div class="langs">
           <span>Persian<em>native</em></span>
-          <span>English<em>IELTS 7</em></span>
+          <span>English<em>C1 · IELTS 7</em></span>
           <span>German<em>B2</em></span>
         </div>
       </div>
@@ -368,7 +379,7 @@
             <div class="thumb" style="background:linear-gradient(135deg,#ff4a1c,#9a1d00)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></svg></div>
             <div>
               <h3>Network Scanner</h3>
-              <p>A multi-threaded TCP scanner built from scratch, with a CLI and a real-time FastAPI dashboard for host discovery, banner grabbing and service detection.</p>
+              <p>A multi-threaded TCP scanner built on raw sockets with no external libraries. It does ICMP host discovery, TCP connect scans and banner grabbing on 100+ ports at once, with a FastAPI REST API and a real-time web dashboard.</p>
               <div class="tags"><span>Python</span><span>FastAPI</span><span>TCP / Nmap-style</span></div>
             </div>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -378,7 +389,7 @@
             <div class="thumb" style="background:linear-gradient(135deg,#2a2a2a,#0d0d0d);border:1px solid #333"><svg viewBox="0 0 24 24" fill="none" stroke="#d4f564" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h7"/></svg></div>
             <div>
               <h3>Log Analyser</h3>
-              <p>A multi-format log analyser for JSON, Apache and Syslog, with a memory-efficient streaming parser and more than 80 pytest tests.</p>
+              <p>A multi-format log analyser for JSON, Apache and Syslog. Its streaming parser handles files with 10M+ lines, and it maps log levels from every format to one scale. It has an extensible parser design and more than 80 pytest tests.</p>
               <div class="tags"><span>Python</span><span>Regex</span><span>pytest</span></div>
             </div>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -412,20 +423,49 @@
         <h2 class="heading reveal">My <span class="dim">Journey</span></h2>
         <div class="journey">
           <div class="step reveal">
-            <div class="step-top"><h3>Saarland University</h3><span class="when">2025 — Present</span></div>
-            <div class="role">M.Sc. Cybersecurity</div>
-            <p>Graduate studies in cybersecurity in Saarbrücken, Germany, with a focus on defensive security, networks and forensics.</p>
-          </div>
-          <div class="step reveal">
-            <div class="step-top"><h3>Cybersecurity Consultant</h3><span class="when">Present</span></div>
-            <p>Helping teams find and fix security weaknesses, and building tooling for detection, log analysis and network visibility.</p>
+            <div class="step-top"><h3>Saarland University</h3><span class="when">Apr 2025 — Present</span></div>
+            <div class="role">M.Sc. Cybersecurity · Saarbrücken, Germany</div>
+            <p>Graduate studies focused on blue team operations, SIEM and network traffic analysis.</p>
           </div>
           <div class="step reveal">
             <div class="step-top"><h3>TryHackMe</h3><span class="when">Dec 2025 — Present</span></div>
             <div class="role">Hands-on labs · Gold league · Top 3%</div>
-            <p>Completed the Pre Security path. Daily practice in network analysis, recon and scanning, Windows and Active Directory, Linux, cryptography and SIEM work in Splunk.</p>
+            <p>SOC Level 1 training in threat detection, log analysis and incident response. PCAP analysis with Wireshark and tcpdump, and SIEM work in Splunk. Completed the Pre Security path.</p>
           </div>
-          <div class="step placeholder reveal">More experience coming soon.</div>
+          <div class="step reveal">
+            <div class="step-top"><h3>Joopitertoys.com</h3><span class="when">Jun 2024 — Dec 2024</span></div>
+            <div class="role">Team Lead, Website &amp; Content</div>
+            <p>Led the team that maintained and improved the e-commerce site, covering SEO and UI/UX. Ran regular content audits and quality checks, coordinated updates with management, and introduced structured workflows that made the team faster and cut error rates.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-top"><h3>Aryorithm</h3><span class="when">Jun 2023 — Jun 2024</span></div>
+            <div class="role">Front-End Developer (Internship) · Iran</div>
+            <p>Built interactive UI components in React and Tailwind CSS from Figma designs, as pixel-accurate responsive layouts. Took part in code reviews, debugging and QA in a Git-based workflow, and improved the performance and accessibility of existing components.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-top"><h3>Azad University Lahijan</h3><span class="when">Oct 2019 — Feb 2024</span></div>
+            <div class="role">B.Sc. Computer Engineering · Iran</div>
+          </div>
+        </div>
+
+        <div class="extras">
+          <div class="panel reveal">
+            <div class="panel-title"><i></i>Certificates</div>
+            <ul class="cert-list">
+              <li><b>Google IT Support Fundamentals</b><span>Coursera</span></li>
+              <li><b>The Bits and Bytes of Computer Networking</b><span>Google · Coursera</span></li>
+              <li><b>Python for Data Science</b><span>IBM · Coursera</span></li>
+              <li><b>CompTIA Security+</b><span class="soon">In progress</span></li>
+            </ul>
+          </div>
+          <div class="panel reveal">
+            <div class="panel-title"><i></i>Writing</div>
+            <div class="article">
+              <b>Splunk (SPL) Techniques for Log Analysis</b>
+              <p>A technical article on Splunk SPL for security analytics, with an analysis of real Windows logs to find anomalies.</p>
+              <span class="where">Medium</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -433,8 +473,10 @@
       <section class="block" id="tools">
         <h2 class="heading reveal">My <span class="dim">Toolkit</span></h2>
         <div class="tools">
-          <div class="tool reveal"><div class="ico">Ws</div><div><b>Wireshark</b><span>Packet analysis</span></div></div>
-          <div class="tool reveal"><div class="ico">Sp</div><div><b>Splunk</b><span>SIEM &amp; log search</span></div></div>
+          <div class="tool reveal"><div class="ico">Ws</div><div><b>Wireshark · tcpdump</b><span>Packet &amp; PCAP analysis</span></div></div>
+          <div class="tool reveal"><div class="ico">Sp</div><div><b>Splunk · Elastic Stack</b><span>SIEM &amp; log search</span></div></div>
+          <div class="tool reveal"><div class="ico">Bp</div><div><b>Burp Suite</b><span>Web app testing</span></div></div>
+          <div class="tool reveal"><div class="ico">Jr</div><div><b>John the Ripper · Hashcat</b><span>Password cracking</span></div></div>
           <div class="tool reveal"><div class="ico">Nm</div><div><b>Nmap</b><span>Recon &amp; scanning</span></div></div>
           <div class="tool reveal"><div class="ico">Ms</div><div><b>Metasploit</b><span>Exploitation framework</span></div></div>
           <div class="tool reveal"><div class="ico">Au</div><div><b>Autopsy</b><span>Digital forensics</span></div></div>
@@ -442,7 +484,8 @@
           <div class="tool reveal"><div class="ico">Ad</div><div><b>Active Directory</b><span>Windows identity</span></div></div>
           <div class="tool reveal"><div class="ico">Py</div><div><b>Python</b><span>Security tooling</span></div></div>
           <div class="tool reveal"><div class="ico">&gt;_</div><div><b>Linux · Bash · PowerShell</b><span>Scripting &amp; ops</span></div></div>
-          <div class="tool reveal"><div class="ico">Fa</div><div><b>FastAPI · React</b><span>Web dashboards</span></div></div>
+          <div class="tool reveal"><div class="ico">Fa</div><div><b>FastAPI · React · Tailwind</b><span>Web dashboards &amp; UI</span></div></div>
+          <div class="tool reveal"><div class="ico">{}</div><div><b>Java · C++ · SQL · JavaScript</b><span>Other languages</span></div></div>
         </div>
       </section>
 
