@@ -159,6 +159,20 @@
   .step p { color: var(--muted); font-size: 15px; margin-top: 10px; }
   .step.current { border-color: var(--accent); background: linear-gradient(135deg, rgba(255,74,28,.12), var(--surface) 60%); }
   .step.current h3::after { content: "Now"; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 2px 8px; margin-left: 10px; vertical-align: middle; }
+  .earlier { border: 1px dashed var(--line); border-radius: 18px; }
+  .earlier[open] { border-style: solid; }
+  .earlier summary {
+    list-style: none; cursor: pointer; padding: 18px 22px; display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: center;
+    border-radius: 18px; transition: background .2s;
+  }
+  .earlier summary::-webkit-details-marker { display: none; }
+  .earlier summary:hover { background: var(--surface); }
+  .earlier summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .earlier summary span { font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
+  .earlier summary em { font-style: normal; color: var(--muted); font-size: 14px; grid-column: 1; }
+  .earlier .chev { width: 22px; height: 22px; color: var(--accent); grid-column: 2; grid-row: 1 / span 2; transition: transform .25s; }
+  .earlier[open] .chev { transform: rotate(180deg); }
+  .earlier-body { display: grid; gap: 10px; padding: 0 10px 10px; }
   .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .cert-list { list-style: none; display: grid; gap: 12px; }
   .cert-list li { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; border-top: 1px solid var(--line); padding-top: 12px; }
@@ -442,20 +456,26 @@
             <div class="role">Hands-on labs · Gold league · Top 3%</div>
             <p>SOC Level 1 training in threat detection, log analysis and incident response. PCAP analysis with Wireshark and tcpdump, and SIEM work in Splunk. Completed the Pre Security path.</p>
           </div>
-          <div class="step reveal">
+          <details class="earlier reveal">
+            <summary><span>Earlier experience &amp; education</span><em>Joopitertoys · Aryorithm · Azad University</em>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="earlier-body">
+          <div class="step">
             <div class="step-top"><h3>Joopitertoys.com</h3><span class="when">Jun 2024 — Dec 2024</span></div>
             <div class="role">Team Lead, Website &amp; Content</div>
             <p>Led the team that maintained and improved the e-commerce site, covering SEO and UI/UX. Ran regular content audits and quality checks, coordinated updates with management, and introduced structured workflows that made the team faster and cut error rates.</p>
           </div>
-          <div class="step reveal">
+          <div class="step">
             <div class="step-top"><h3>Aryorithm</h3><span class="when">Jun 2023 — Jun 2024</span></div>
             <div class="role">Front-End Developer (Internship) · Iran</div>
             <p>Built interactive UI components in React and Tailwind CSS from Figma designs, as pixel-accurate responsive layouts. Took part in code reviews, debugging and QA in a Git-based workflow, and improved the performance and accessibility of existing components.</p>
           </div>
-          <div class="step reveal">
+          <div class="step">
             <div class="step-top"><h3>Azad University Lahijan</h3><span class="when">Oct 2019 — Feb 2024</span></div>
             <div class="role">B.Sc. Computer Engineering · Iran</div>
           </div>
+            </div>
+          </details>
         </div>
 
         <div class="extras">
@@ -566,14 +586,7 @@
             <label>Name<input name="name" required autocomplete="name"></label>
             <label>Email<input name="email" type="email" required autocomplete="email"></label>
           </div>
-          <label>Topic
-            <select name="topic">
-              <option>Open-source project</option>
-              <option>Research collaboration</option>
-              <option>Question about my projects or writing</option>
-              <option>Just saying hi</option>
-            </select>
-          </label>
+          <label>Subject<input name="topic" required placeholder="What's it about?"></label>
           <label>Message<textarea name="message" required></textarea></label>
           <button type="submit">Send message</button>
         </form>
