@@ -519,6 +519,15 @@
   html.ph-d .intro p.lead { margin-top: 16px; }
   html.ph-d .langs { margin-top: 16px; }
   html.ph-d .stats { margin-top: 24px; }
+  /* "In progress" pill: keep it under the certificate name, never squeezed into the logo column */
+  html.ph-m .cert-list .soon { grid-column: 2; justify-self: start; }
+  /* tablets in the phone layout (iPad portrait): roomier coloured boxes */
+  @media (min-width: 601px) and (max-width: 900px) {
+    html.ph-m .focus-cards { gap: 20px; margin-top: 32px; }
+    html.ph-m .focus { min-height: 150px; padding: 22px 24px; border-radius: 18px; gap: 14px; }
+    html.ph-m .focus svg { width: 30px; height: 30px; }
+    html.ph-m .focus h3 { font-size: 19px; }
+  }
   html.ph-d .focus-cards { margin-top: 24px; }
   html.ph-d .focus { min-height: 112px; padding: 18px 20px; gap: 12px; }
   html.ph-d .projects { gap: 2px; }
