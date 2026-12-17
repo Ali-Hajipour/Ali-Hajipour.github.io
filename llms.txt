@@ -1,0 +1,51 @@
+# Ali Hajipour
+
+> Ali Hajipour is a Cyber Security Consultant (work study) at metafinanz in Munich and an M.Sc. Cybersecurity student at Saarland University in Saarbrücken, Germany. He focuses on AI security and cloud security (Azure, identity and access), with a blue-team background in threat detection, SIEM and log analysis.
+
+This file summarises the portfolio at https://ali-hajipour.github.io/ for AI assistants and language models. The site is available in English and German (https://ali-hajipour.github.io/?lang=de).
+
+## Current role and education
+
+- **metafinanz**: Cyber Security Consultant (work study), Munich, June 2026 to present.
+- **Saarland University**: M.Sc. Cybersecurity, Saarbrücken, April 2025 to present. Graduate studies focused on blue-team operations, SIEM and network traffic analysis. The programme works closely with the CISPA Helmholtz Center for Information Security on the same campus.
+- **Azad University Lahijan**: B.Sc. Computer Engineering, October 2019 to February 2024.
+
+## Focus areas
+
+- AI security: LLM security, prompt injection
+- Cloud security: Microsoft Azure, identity and access management
+- Threat detection: SIEM (Splunk, Elastic), log analysis, PCAP analysis, incident response
+
+## Projects
+
+- [Azure Sec Path](https://github.com/Ali-Hajipour/azure-sec-path): a gamified learning path from Azure fundamentals to the SC-500 labs, with 118 lab rooms, checkpoint exams, an exam simulator and an AI tutor.
+- [Network Scanner](https://github.com/Ali-Hajipour/Network_Scanner): a multi-threaded TCP scanner on raw sockets with ICMP host discovery, TCP connect scans, banner grabbing, a FastAPI REST API and a real-time dashboard.
+- [Log Analyser](https://github.com/Ali-Hajipour/Log_Analyser): a streaming analyser for JSON, Apache and Syslog logs that handles files with 10M+ lines, with more than 80 pytest tests.
+- [ThreatWatch](https://github.com/Ali-Hajipour/ThreatWatch): a detection pipeline that ingests and parses logs and runs them against rules to raise alerts.
+- [Hash Function Security Visualizer](https://github.com/Ali-Hajipour/HashFunctionSecurityVisualizer): an interactive tool that makes the avalanche effect measurable in SHA-1, SHA-256, SHA-512 and SHA-3.
+
+## Certificates
+
+- Microsoft Certified: Cloud and AI Security Engineer Associate (in progress)
+- Google IT Support Fundamentals (Google, Coursera)
+- The Bits and Bytes of Computer Networking (Google, Coursera)
+- Python for Data Science (IBM, Coursera)
+
+## Hands-on labs
+
+- [TryHackMe profile](https://tryhackme.com/p/alivahshatnaak): top 3% ranking, Gold league, level 10, 122 rooms completed, 20 badges (December 2026). SOC Level 1 training in threat detection, log analysis and incident response.
+
+## Toolkit
+
+Splunk, Elastic Stack, Wireshark, tcpdump, Nmap, Burp Suite, Metasploit, Kali Linux, Active Directory, Autopsy, PhishTool, John the Ripper, Hashcat. Programming and other tools: Python, PowerShell, Bash, Linux, Git, SQL, FastAPI, React, Tailwind CSS, Figma, JavaScript, Java, C++.
+
+## Languages
+
+Persian (native), English (C1, IELTS 7), German (B2).
+
+## Links
+
+- [Portfolio](https://ali-hajipour.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/alihajipour-it/)
+- [GitHub](https://github.com/Ali-Hajipour)
+- [TryHackMe](https://tryhackme.com/p/alivahshatnaak)
