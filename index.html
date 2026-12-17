@@ -60,12 +60,14 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    /* faint vertical stripe texture over the dark background */
+    /* frosted-glass background: soft ambient glows behind faint, blurred-looking vertical stripes */
     background:
+      radial-gradient(70vw 60vh at 88% 8%, rgba(255,74,28,.09), transparent 70%) fixed,
+      radial-gradient(60vw 55vh at 6% 96%, rgba(212,245,100,.05), transparent 70%) fixed,
       repeating-linear-gradient(90deg,
-        rgba(255,255,255,0) 0, rgba(255,255,255,var(--stripe, .035)) 3px,
-        rgba(255,255,255,var(--stripe, .035)) 25px, rgba(255,255,255,0) 28px,
-        rgba(255,255,255,0) 56px) fixed,
+        rgba(255,255,255,0) 0, rgba(255,255,255,.018) 11px, rgba(255,255,255,.018) 17px,
+        rgba(255,255,255,0) 28px, rgba(255,255,255,0) 56px) fixed,
+      linear-gradient(180deg, rgba(255,255,255,.015), transparent 40%) fixed,
       var(--bg);
     color: var(--text);
     font-family: var(--body);
