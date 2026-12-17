@@ -151,6 +151,21 @@
     font-size: clamp(56px, 9.5vw, 116px); line-height: .9; letter-spacing: -.035em;
   }
   .big .dim { color: #3a3a3a; display: block; }
+  /* Glass lettering for "Security" in the hero title */
+  .big .dim.glass {
+    width: fit-content;
+    letter-spacing: 0;
+    color: transparent;
+    background:
+      linear-gradient(110deg, transparent 0 42%, rgba(255,255,255,.75) 48%, rgba(255,255,255,.2) 51%, transparent 56% 100%) 0 0 / 260% 100% no-repeat,
+      linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.13) 47%, rgba(255,255,255,.03) 52%, rgba(255,255,255,.06) 80%, rgba(255,74,28,.28) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-stroke: 1.2px rgba(255,255,255,.42);
+    filter: drop-shadow(0 -1px 0 rgba(255,255,255,.18)) drop-shadow(0 12px 24px rgba(0,0,0,.6));
+    animation: glass-sheen 7s ease-in-out infinite;
+  }
+  @keyframes glass-sheen { 0%, 55% { background-position: 130% 0, 0 0; } 85%, 100% { background-position: -40% 0, 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .big .dim.glass { animation: none; } }
   .intro { margin-top: 26px; }
   .intro p.lead { color: var(--muted); font-size: 18px; max-width: 520px; margin-top: 22px; }
 
@@ -628,7 +643,7 @@
       <!-- Intro -->
       <div class="intro reveal">
         <span class="status"><i></i>Consultant @ metafinanz</span>
-        <h2 class="big" style="margin-top:22px">AI &amp; Cloud <span class="dim">Security</span></h2>
+        <h2 class="big" style="margin-top:22px">AI &amp; Cloud <span class="dim glass">Security</span></h2>
         <p class="lead" data-de="Hi, ich bin Ali. Ich studiere Cybersecurity an der Universität des Saarlandes und verbringe den Großteil meiner Freizeit mit Labs zu KI- und Cloud-Sicherheit. Ich lerne noch und habe Spaß dabei.">Hi, I'm Ali. I study Cybersecurity at Saarland University and spend most of my free time on AI and cloud security labs. Still learning, and enjoying it.</p>
         <div class="langs">
           <span data-de="Persisch&lt;em&gt;Muttersprache&lt;/em&gt;">Persian<em>native</em></span>
