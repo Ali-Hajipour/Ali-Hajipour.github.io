@@ -157,33 +157,29 @@
     content: ""; position: absolute; z-index: -1; pointer-events: none;
     left: -3%; width: 92%; bottom: -8%; height: 60%;
     background:
-      radial-gradient(closest-side, rgba(255,74,28,.6), transparent) 12% 50% / 40% 110% no-repeat,
-      radial-gradient(closest-side, rgba(255,140,50,.45), transparent) 55% 45% / 36% 100% no-repeat,
-      radial-gradient(closest-side, rgba(212,245,100,.3), transparent) 92% 55% / 26% 90% no-repeat;
+      radial-gradient(closest-side, rgba(255,74,28,.95), transparent) 12% 50% / 40% 110% no-repeat,
+      radial-gradient(closest-side, rgba(255,140,50,.7), transparent) 55% 45% / 36% 100% no-repeat,
+      radial-gradient(closest-side, rgba(212,245,100,.45), transparent) 92% 55% / 26% 90% no-repeat;
     filter: blur(18px);
     animation: glass-drift 12s ease-in-out infinite alternate;
   }
   @keyframes glass-drift { from { transform: translateX(0); } to { transform: translateX(6%); } }
-  /* the letters themselves are frosted glass: tinted, softly lit from behind, with a bright glass edge */
   .big .dim.glass {
     position: relative; width: fit-content;
+    margin-top: .05em; padding: .06em .18em .02em;
     letter-spacing: -.02em;
-    color: transparent;
-    background:
-      radial-gradient(closest-side, rgba(255,90,40,.85), transparent) 14% 62% / 42% 150% no-repeat,
-      radial-gradient(closest-side, rgba(255,160,70,.55), transparent) 58% 38% / 40% 140% no-repeat,
-      radial-gradient(closest-side, rgba(212,245,100,.45), transparent) 96% 60% / 30% 130% no-repeat,
-      linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.16) 48%, rgba(255,255,255,.08) 52%, rgba(255,255,255,.14) 100%);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-stroke: 1.2px rgba(255,255,255,.5);
-    filter: drop-shadow(0 -1px 0 rgba(255,255,255,.15)) drop-shadow(0 10px 22px rgba(0,0,0,.5));
+    color: rgba(255,255,255,.94);
+    background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04) 60%, rgba(255,255,255,.08));
+    -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: .2em;
+    box-shadow: 0 .12em .4em rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.06);
+    text-shadow: 0 2px 12px rgba(0,0,0,.25);
+    overflow: hidden;
   }
-  /* a soft glare that sweeps across the letters every few seconds */
   .big .dim.glass::after {
-    content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
-    color: transparent; -webkit-text-stroke: 0;
-    background: linear-gradient(110deg, transparent 0 40%, rgba(255,255,255,.7) 47%, rgba(255,255,255,.15) 51%, transparent 56% 100%) 0 0 / 260% 100% no-repeat;
-    -webkit-background-clip: text; background-clip: text;
+    content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(115deg, transparent 0 35%, rgba(255,255,255,.18) 45%, transparent 55% 100%) 0 0 / 250% 100% no-repeat;
     animation: glass-sheen 8s ease-in-out infinite;
   }
   @keyframes glass-sheen { 0%, 60% { background-position: 130% 0; } 90%, 100% { background-position: -30% 0; } }
@@ -666,7 +662,7 @@
       <!-- Intro -->
       <div class="intro reveal">
         <span class="status"><i></i>Consultant @ metafinanz</span>
-        <h2 class="big has-glass" style="margin-top:22px">AI &amp; Cloud <span class="dim glass" data-text="Security">Security</span></h2>
+        <h2 class="big has-glass" style="margin-top:22px">AI &amp; Cloud <span class="dim glass">Security</span></h2>
         <p class="lead" data-de="Hi, ich bin Ali. Ich studiere Cybersecurity an der Universität des Saarlandes und verbringe den Großteil meiner Freizeit mit Labs zu KI- und Cloud-Sicherheit. Ich lerne noch und habe Spaß dabei.">Hi, I'm Ali. I study Cybersecurity at Saarland University and spend most of my free time on AI and cloud security labs. Still learning, and enjoying it.</p>
         <div class="langs">
           <span data-de="Persisch&lt;em&gt;Muttersprache&lt;/em&gt;">Persian<em>native</em></span>
